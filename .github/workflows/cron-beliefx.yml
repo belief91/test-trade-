@@ -193,7 +193,7 @@ jobs:
     steps:
       - name: État BC Fed — référence + analyse IA si document jamais analysé (10 min après le flux, 03h20/09h20/15h20/21h20 GMT+3)
         run: |
-          curl -sf --max-time 130 https://test-trade-eosin.vercel.app/api/cron/bc-state \
+          curl -sS --fail-with-body --max-time 130 https://test-trade-eosin.vercel.app/api/cron/bc-state \
             -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
 
   journal-reset-mensuel:
