@@ -70,6 +70,12 @@ Règles :
 - Si tu ne trouves pas de phrase pour soutenir une affirmation, supprime
   l'affirmation.
 
+- Les identifiants (d1, d2, rs, rp, rm, d3-s17) ne servent QU'au champ
+  "ids". Ne les écris jamais dans les champs texte ("affirmation",
+  "evolution", "dernierSignal", "justification"...) : désigne un document
+  par sa nature et sa date (« le discours du 11 décembre 2026 », « le
+  statement du 9 décembre 2026 »).
+
 Ton résultat sera contrôlé automatiquement : un identifiant inexistant,
 un membre nommé sans phrase de son discours ou une affirmation collective
 appuyée par un seul document fait rejeter toute l'analyse.
