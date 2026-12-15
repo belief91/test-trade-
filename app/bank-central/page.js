@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { RefreshCw, Landmark } from "lucide-react";
+import EtatBanqueCentrale from "../../components/EtatBanqueCentrale";
 
 export default function BankCentralPage() {
   const [loading, setLoading] = useState(false);
@@ -40,6 +41,9 @@ export default function BankCentralPage() {
           Banque Centrale
         </h1>
       </div>
+
+      {/* État du biais de la Fed (bc_state), en texte lisible, actualisé automatiquement */}
+      <EtatBanqueCentrale banque="Fed" />
 
       <button
         onClick={lancerScraping}
