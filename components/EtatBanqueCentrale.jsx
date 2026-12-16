@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Landmark } from "lucide-react";
 
 /**
@@ -11,9 +11,40 @@ import { Landmark } from "lucide-react";
  * l'interroge toutes les 2 minutes tant que la page est visible, et des que
  * l'onglet redevient visible. Le contenu n'est re-affiche que si `updatedAt`
  * a change, c'est-a-dire a chaque nouvelle ecriture du cron bc-state.
+ *
+ * Conservation des donnees : le dernier etat recu est garde sur l'appareil
+ * (localStorage) et affiche immediatement a l'ouverture de la page, puis
+ * remplace UNIQUEMENT quand une nouvelle mise a jour du state est recue.
+ * Si R2 ou le reseau est indisponible, ou si le serveur ne repond pas, les
+ * donnees restent affichees avec un bandeau, elles ne disparaissent jamais.
  */
 
 const INTERVALLE_MS = 120000;
+const VERSION_CACHE = 1;
+const cleCache = (banque) => `bc-etat:${banque}`;
+
+/** Dernier etat recu, s'il existe et a la forme attendue (sinon ignore). */
+function lireCache(banque) {
+  try {
+    const brut = window.localStorage.getItem(cleCache(banque));
+    if (!brut) return null;
+    const c = JSON.parse(brut);
+    const v = c && c.vue;
+    if (!c || c.version !== VERSION_CACHE || !c.updatedAt || !v || !v.verdict || !v.meta ||
+        !Array.isArray(v.position) || !Array.isArray(v.reactions) || !Array.isArray(v.avertissements)) return null;
+    return { updatedAt: c.updatedAt, vue: v };
+  } catch {
+    return null;
+  }
+}
+
+function ecrireCache(banque, updatedAt, vue) {
+  try {
+    window.localStorage.setItem(cleCache(banque), JSON.stringify({ version: VERSION_CACHE, updatedAt, vue }));
+  } catch {
+    // stockage plein ou indisponible (navigation privee) : sans consequence
+  }
+}
 
 const styles = {
   carte: { background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: 16, marginBottom: 24 },
@@ -82,7 +113,7 @@ function Preuves({ titre, liste }) {
 }
 
 /** Partie purement visuelle (sans acces reseau) : testable en rendu serveur. */
-export function VueEtatBc({ vue, verifieA = null }) {
+export function VueEtatBc({ vue, verifieA = null, nouvelleMajA = null }) {
   const m = vue.meta;
   return (
     <section style={styles.carte} aria-label={`État du biais ${vue.banque || ""}`}>
@@ -143,6 +174,11 @@ export function VueEtatBc({ vue, verifieA = null }) {
           {m.verification && m.verification.total != null ? ` · preuves vérifiées ${m.verification.verifiees}/${m.verification.total}` : ""}
           {m.referenceLe ? ` · statement de référence du ${m.referenceLe}` : ""}
         </p>
+        {nouvelleMajA && (
+          <p style={{ ...styles.petit, color: "var(--accent)", fontWeight: 700 }}>
+            Nouvelle mise à jour détectée à {nouvelleMajA.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
+          </p>
+        )}
         {verifieA && (
           <p style={styles.petit}>
             Dernière vérification du site : {verifieA.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} (actualisation automatique)
@@ -159,9 +195,19 @@ export default function EtatBanqueCentrale({ banque = "Fed" }) {
   const [absent, setAbsent] = useState(false);
   const [erreur, setErreur] = useState(null);
   const [verifieA, setVerifieA] = useState(null);
+  const [nouvelleMajA, setNouvelleMajA] = useState(null);
+  const updatedAtAffiche = useRef(null);
 
   useEffect(() => {
     let annule = false;
+
+    // Affichage immediat du dernier etat conserve sur l'appareil
+    const cache = lireCache(banque);
+    if (cache) {
+      updatedAtAffiche.current = cache.updatedAt;
+      setReponse({ success: true, banque, updatedAt: cache.updatedAt, vue: cache.vue });
+      setChargement(false);
+    }
 
     async function charger() {
       try {
@@ -171,8 +217,13 @@ export default function EtatBanqueCentrale({ banque = "Fed" }) {
         if (json.success) {
           setAbsent(false);
           setErreur(null);
-          // Le contenu ne change que si une nouvelle ecriture a eu lieu
-          setReponse((precedente) => (precedente && precedente.updatedAt === json.updatedAt ? precedente : json));
+          // Le contenu ne change que si une nouvelle ecriture du state a eu lieu
+          if (json.updatedAt !== updatedAtAffiche.current) {
+            if (updatedAtAffiche.current) setNouvelleMajA(new Date());
+            updatedAtAffiche.current = json.updatedAt;
+            setReponse(json);
+            ecrireCache(banque, json.updatedAt, json.vue);
+          }
         } else if (res.status === 404) {
           setAbsent(true);
         } else {
@@ -230,7 +281,7 @@ export default function EtatBanqueCentrale({ banque = "Fed" }) {
   return (
     <>
       {erreur && <div style={styles.avertissement}>Actualisation impossible ({erreur}) : dernier état connu affiché.</div>}
-      <VueEtatBc vue={reponse.vue} verifieA={verifieA} />
+      <VueEtatBc vue={reponse.vue} verifieA={verifieA} nouvelleMajA={nouvelleMajA} />
     </>
   );
 }
