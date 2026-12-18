@@ -59,6 +59,7 @@ const styles = {
   libelle: { fontWeight: 700 },
   citation: { color: "var(--sub)", fontSize: 13, lineHeight: 1.5, margin: "4px 0 0 0" },
   avertissement: { border: "1px solid #e5484d", color: "#e5484d", borderRadius: 8, padding: "8px 12px", fontSize: 13, marginBottom: 12 },
+  echecAnalyse: { border: "1px solid #d9822b", color: "#d9822b", borderRadius: 8, padding: "8px 12px", fontSize: 13, marginBottom: 12 },
   pied: { borderTop: "1px solid var(--border)", marginTop: 16, paddingTop: 10 },
 };
 
@@ -196,6 +197,7 @@ export default function EtatBanqueCentrale({ banque = "Fed" }) {
   const [erreur, setErreur] = useState(null);
   const [verifieA, setVerifieA] = useState(null);
   const [nouvelleMajA, setNouvelleMajA] = useState(null);
+  const [echecAnalyse, setEchecAnalyse] = useState(null);
   const updatedAtAffiche = useRef(null);
 
   useEffect(() => {
@@ -217,6 +219,7 @@ export default function EtatBanqueCentrale({ banque = "Fed" }) {
         if (json.success) {
           setAbsent(false);
           setErreur(null);
+          setEchecAnalyse(json.analyseEnEchec || null);
           // Le contenu ne change que si une nouvelle ecriture du state a eu lieu
           if (json.updatedAt !== updatedAtAffiche.current) {
             if (updatedAtAffiche.current) setNouvelleMajA(new Date());
@@ -281,6 +284,13 @@ export default function EtatBanqueCentrale({ banque = "Fed" }) {
   return (
     <>
       {erreur && <div style={styles.avertissement}>Actualisation impossible ({erreur}) : dernier état connu affiché.</div>}
+      {echecAnalyse && (
+        <div style={styles.echecAnalyse}>
+          La dernière analyse a échoué ({echecAnalyse.tentatives} tentative{echecAnalyse.tentatives > 1 ? "s" : ""}
+          {echecAnalyse.dernierEssaiLe ? `, dernier essai le ${echecAnalyse.dernierEssaiLe}` : ""}). Le contenu ci-dessous est le dernier état
+          valide ; l'analyse sera retentée automatiquement.
+        </div>
+      )}
       <VueEtatBc vue={reponse.vue} verifieA={verifieA} nouvelleMajA={nouvelleMajA} />
     </>
   );
