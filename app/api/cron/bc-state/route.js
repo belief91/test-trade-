@@ -23,7 +23,8 @@
 // ALERTE : HTTP 500 si une banque est en ERREUR technique (R2, Render, IA,
 // reponse invalide) - le job GitHub Actions echoue et GitHub previent par
 // e-mail. Un ECHEC_VERIFICATION (preuves rejetees) n'est pas une panne : 200,
-// l'analyse sera retentee au passage suivant.
+// l'analyse sera retentee au passage suivant, dans la limite de 2 tentatives
+// par paquet puis 1 par 24 h (statut SUSPENDU_ECHECS_REPETES, sans appel IA).
 
 import { NextResponse } from "next/server";
 import { construireBcReference } from "../../../../lib/bc-state/bc-reference";
@@ -59,6 +60,9 @@ export async function GET(request) {
           verification: analyse.verification || null,
           echecs: analyse.statut === "ECHEC_VERIFICATION" ? analyse.echecs : undefined,
           usage: analyse.usage || null,
+          // plafond de tentatives atteint : l'IA n'a pas ete appelee (voir bc-tentatives.js)
+          tentatives: analyse.tentatives,
+          prochainEssaiLe: analyse.prochainEssaiLe,
         };
       }
 

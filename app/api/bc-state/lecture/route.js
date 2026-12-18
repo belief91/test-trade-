@@ -18,7 +18,8 @@
 
 import { NextResponse } from "next/server";
 import { lireBcState } from "../../../../lib/bc-state/bc-state";
-import { formaterEtatBc, vueEnTexte } from "../../../../lib/bc-state/bc-etat-texte";
+import { formaterEtatBc, vueEnTexte, dateHeureMadagascarFr } from "../../../../lib/bc-state/bc-etat-texte";
+import { lireTentatives, echecEnCours } from "../../../../lib/bc-state/bc-tentatives";
 import { DEVISE_TO_BANQUE } from "../../../../lib/central-bank-keywords";
 
 export const dynamic = "force-dynamic";
@@ -47,8 +48,20 @@ export async function GET(request) {
     }
 
     const vue = formaterEtatBc(etat);
+
+    // Echec d'analyse en cours (plafond de tentatives, bc-tentatives.js) : le dernier etat
+    // valide reste affiche, mais l'echec n'est plus silencieux. Information facultative :
+    // une lecture impossible ne doit jamais empecher d'afficher l'etat.
+    let analyseEnEchec = null;
+    try {
+      const echec = echecEnCours(await lireTentatives(banque));
+      if (echec) analyseEnEchec = { ...echec, dernierEssaiLe: dateHeureMadagascarFr(echec.dernierEssai) };
+    } catch (err) {
+      console.error(`[bc-state/lecture] ${banque} : compteur de tentatives illisible :`, err.message);
+    }
+
     return NextResponse.json(
-      { success: true, banque, updatedAt: etat.updatedAt || null, vue, texte: vueEnTexte(vue) },
+      { success: true, banque, updatedAt: etat.updatedAt || null, vue, texte: vueEnTexte(vue), analyseEnEchec },
       { headers: SANS_CACHE }
     );
   } catch (error) {
