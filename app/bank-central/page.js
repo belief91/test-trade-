@@ -44,6 +44,7 @@ export default function BankCentralPage() {
 
       {/* État du biais de la Fed (bc_state), en texte lisible, actualisé automatiquement */}
       <EtatBanqueCentrale banque="Fed" />
+      <EtatBanqueCentrale banque="ECB" />
 
       <button
         onClick={lancerScraping}
