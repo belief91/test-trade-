@@ -9,8 +9,10 @@
 // lib/bc-state/bc-contexte.js. La logique d'analyse vit dans
 // lib/bc-state/bc-analyse.js (partagee avec scripts/test-bc-state-fed.js).
 //
-// PERIMETRE : Fed. Une banque de plus = une entree dans BANQUES, une fois son
-// flux (/api/cron/bc-flux) en place.
+// PERIMETRE : Fed, ECB. Une banque de plus = une entree dans BANQUES, une fois son
+// flux (/api/cron/bc-flux) en place. GET ?banque=ECB n'analyse qu'une banque (le
+// workflow lance une banque par job : deux appels IA ne tiennent pas dans maxDuration) ;
+// sans parametre : toutes les banques (comportement historique).
 //
 // Cout IA : l'IA n'est appelee que si bc_daily_package trouve au moins un
 // document jamais analyse (ou une nouvelle reference). Un passage sans
@@ -32,7 +34,7 @@ import { analyserBc, MODELE_TEST_PAR_DEFAUT } from "../../../../lib/bc-state/bc-
 
 export const maxDuration = 120;
 
-const BANQUES = ["Fed"];
+const BANQUES = ["Fed", "ECB"];
 
 export async function GET(request) {
   const authHeader = request.headers.get("authorization") || "";
@@ -46,7 +48,13 @@ export async function GET(request) {
   const suspendu = process.env.SYNTHESE_SUSPENDUE === "true";
   const resultats = {};
 
-  for (const banque of BANQUES) {
+  const demandee = new URL(request.url).searchParams.get("banque");
+  if (demandee && !BANQUES.includes(demandee)) {
+    return NextResponse.json({ error: `Banque non disponible : "${demandee}"`, disponibles: BANQUES }, { status: 400 });
+  }
+  const banquesATraiter = demandee ? [demandee] : BANQUES;
+
+  for (const banque of banquesATraiter) {
     try {
       const reference = await construireBcReference(banque);
       const rapport = { referenceDate: reference.referenceDate };
