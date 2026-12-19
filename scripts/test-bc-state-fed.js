@@ -10,6 +10,7 @@
 //
 // Usage :
 //   node scripts/test-bc-state-fed.js
+//   node scripts/test-bc-state-fed.js --banque=ECB   (autre banque ; defaut Fed)
 //   node scripts/test-bc-state-fed.js --forcer
 //       ecrit bc_state meme si une preuve echoue (etat marque non verifie,
 //       aucun document marque comme analyse)
@@ -20,6 +21,8 @@
 
 import dotenv from "dotenv";
 
+// --banque=ECB : meme script pour toute banque du flux (defaut : Fed, comportement historique)
+const BANQUE = (process.argv.find((a) => a.startsWith("--banque=")) || "--banque=Fed").split("=")[1];
 const FORCER = process.argv.includes("--forcer");
 const REFAIRE = process.argv.includes("--refaire");
 const argModele = process.argv.find((a) => a.startsWith("--modele="));
@@ -35,7 +38,7 @@ async function executer() {
 
   const { analyserBc, MODELE_TEST_PAR_DEFAUT } = await import("../lib/bc-state/bc-analyse.js");
 
-  const resultat = await analyserBc("Fed", {
+  const resultat = await analyserBc(BANQUE, {
     modele: argModele ? argModele.split("=")[1] : MODELE_TEST_PAR_DEFAUT,
     forcer: FORCER,
     refaire: REFAIRE,
