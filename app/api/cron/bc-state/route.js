@@ -12,7 +12,8 @@
 // PERIMETRE : Fed, ECB. Une banque de plus = une entree dans BANQUES, une fois son
 // flux (/api/cron/bc-flux) en place. GET ?banque=ECB n'analyse qu'une banque (le
 // workflow lance une banque par job : deux appels IA ne tiennent pas dans maxDuration) ;
-// sans parametre : toutes les banques (comportement historique).
+// sans parametre : BANQUES_PAR_DEFAUT (Fed seule, comportement historique : une
+// banque sans donnees ne doit pas faire echouer l'appel sans parametre).
 //
 // Cout IA : l'IA n'est appelee que si bc_daily_package trouve au moins un
 // document jamais analyse (ou une nouvelle reference). Un passage sans
@@ -35,6 +36,7 @@ import { analyserBc, MODELE_TEST_PAR_DEFAUT } from "../../../../lib/bc-state/bc-
 export const maxDuration = 120;
 
 const BANQUES = ["Fed", "ECB"];
+const BANQUES_PAR_DEFAUT = ["Fed"];
 
 export async function GET(request) {
   const authHeader = request.headers.get("authorization") || "";
@@ -52,7 +54,7 @@ export async function GET(request) {
   if (demandee && !BANQUES.includes(demandee)) {
     return NextResponse.json({ error: `Banque non disponible : "${demandee}"`, disponibles: BANQUES }, { status: 400 });
   }
-  const banquesATraiter = demandee ? [demandee] : BANQUES;
+  const banquesATraiter = demandee ? [demandee] : BANQUES_PAR_DEFAUT;
 
   for (const banque of banquesATraiter) {
     try {
