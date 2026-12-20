@@ -1,0 +1,35 @@
+name: BC flux + état (Fed, ECB)
+
+# Workflow dédié au flux continu et à l'état des banques centrales.
+# - Déclenchement manuel : onglet Actions > "BC flux + état" > Run workflow
+#   (ne lance QUE ce workflow, pas les autres crons ni la synthèse IA).
+# - Déclenchement planifié : toutes les 3 h à la minute 43 (minute "creuse") :
+#   GitHub ne garantit pas les créneaux planifiés et en abandonne certains aux
+#   heures de pointe (créneau 03h10 GMT+3 du 20/12 jamais déclenché). Le flux et
+#   l'état sont idempotents (dédoublonnage par hash, IA appelée seulement s'il y a
+#   un document jamais analysé) : un passage de plus ne coûte rien.
+# - Par banque : le flux d'abord, puis l'état (même si le flux a échoué : l'état
+#   repart des documents déjà ingérés).
+
+on:
+  schedule:
+    - cron: "43 */3 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  bc:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        banque: [Fed, ECB]
+    steps:
+      - name: "Flux continu ${{ matrix.banque }}"
+        run: |
+          curl -sS --fail-with-body --max-time 130 "https://test-trade-eosin.vercel.app/api/cron/bc-flux?banque=${{ matrix.banque }}" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
+      - name: "État BC ${{ matrix.banque }}"
+        if: ${{ !cancelled() }}
+        run: |
+          curl -sS --fail-with-body --max-time 130 "https://test-trade-eosin.vercel.app/api/cron/bc-state?banque=${{ matrix.banque }}" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
