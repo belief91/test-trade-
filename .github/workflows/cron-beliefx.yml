@@ -180,7 +180,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        banque: [Fed, ECB]
+        banque: [Fed, ECB, BoE]
     steps:
       - name: "Flux continu BC ${{ matrix.banque }} — scraping Render vers bc_documents (03h10/09h10/15h10/21h10 GMT+3)"
         run: |
@@ -193,7 +193,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        banque: [Fed, ECB]
+        banque: [Fed, ECB, BoE]
     steps:
       - name: "État BC ${{ matrix.banque }}"
         run: |
