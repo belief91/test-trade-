@@ -1,4 +1,4 @@
-name: BC flux + état (Fed, ECB)
+name: BC flux + état (Fed, ECB, BoE)
 
 # Workflow dédié au flux continu et à l'état des banques centrales.
 # - Déclenchement manuel : onglet Actions > "BC flux + état" > Run workflow
@@ -10,6 +10,8 @@ name: BC flux + état (Fed, ECB)
 #   un document jamais analysé) : un passage de plus ne coûte rien.
 # - Par banque : le flux d'abord, puis l'état (même si le flux a échoué : l'état
 #   repart des documents déjà ingérés).
+# - Ajouter une banque = une valeur dans la matrice ci-dessous (+ BANQUES_FLUX et
+#   BANQUES côté routes bc-flux / bc-state).
 
 on:
   schedule:
@@ -22,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        banque: [Fed, ECB]
+        banque: [Fed, ECB, BoE]
     steps:
       - name: "Flux continu ${{ matrix.banque }}"
         run: |
