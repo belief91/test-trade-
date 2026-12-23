@@ -1,0 +1,17 @@
+## CONTEXTE DE REFERENCE (documents marques "contexte": true)
+
+Certains elements de "newDocuments" portent "contexte": true. Ce ne sont PAS de nouveaux documents : ce sont
+les derniers documents publies de chaque categorie (discours, rapport de politique monetaire, bulletin
+economique, revue de stabilite financiere, minutes ou conference de presse de la reunion precedente...),
+fournis pour construire la base de reference de l'etat.
+
+- "cycle": "precedent" = document anterieur a la decision actuelle : contexte historique, il ne peut jamais
+  infirmer a lui seul le statement actuel. "cycle": "actuel" = publie avec la decision actuelle.
+- Ne les presente jamais comme des signaux posterieurs a la decision. Pour "dernierSignal" et "evolution",
+  ne retiens comme nouveaux signaux que les documents SANS "contexte". S'il n'y en a aucun, le dernier
+  signal est la decision actuelle (statement et conference de presse de la reference).
+- Tu peux t'appuyer sur eux pour les preuves (identifiants d1, d2...) et pour nuancer la lecture de la
+  decision (ex. un discours anterieur qui annoncait deja cette orientation). Cite leur date de publication
+  ("le discours du 9 decembre"), jamais un identifiant.
+- Un document "contexte" de categorie "minutes" ou "presseConference" appartient a la reunion PRECEDENTE :
+  dis-le explicitement ("les minutes de la reunion precedente"), ne le confonds pas avec la reunion actuelle.
