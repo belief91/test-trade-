@@ -21,12 +21,16 @@
 // GitHub previent par e-mail. Une categorie isolee en erreur (ex: minutes ECB
 // hors fenetre RSS) reste normale et renvoie 200.
 //
+// La reponse contient `couverture` : dernier document connu par categorie et `manquantes`.
+//
 // La logique vit dans lib/bc-state/bc-flux.js. Aucun appel IA ici.
 
 import { NextResponse } from "next/server";
 import { scraperBanqueCentraleAvecMetaViaRender } from "../../../../lib/central-bank-meta-client";
 import { filtrerParagraphes } from "../../../../lib/paragraph-filter-service";
-import { ingurgiterHistorique } from "../../../../lib/bc-state/bc-documents";
+import { ingurgiterHistorique, lireBcDocuments } from "../../../../lib/bc-state/bc-documents";
+import { construireCouverture } from "../../../../lib/bc-state/bc-contexte-reference";
+import { ecrireJSONDansR2 } from "../../../../lib/r2-client";
 import { construireBcReference } from "../../../../lib/bc-state/bc-reference";
 import { executerFlux } from "../../../../lib/bc-state/bc-flux";
 
@@ -68,6 +72,17 @@ export async function GET(request) {
       erreurReference = error.message;
     }
 
+    // COUVERTURE : le dernier document connu de chacune des 6 categories (ou rien). Ecrite sur R2
+    // (database/bc/couverture/{banque}.json, lisible apres coup) et renvoyee : une categorie vide est
+    // visible tout de suite, sans attendre une explication. Echec d'ecriture : sans consequence pour le flux.
+    let couverture = null;
+    try {
+      couverture = construireCouverture(await lireBcDocuments(banque), entrees);
+      await ecrireJSONDansR2(`database/bc/couverture/${banque}.json`, { banque, horodatageRun, ...couverture });
+    } catch (error) {
+      console.error(`[bc-flux] couverture ${banque} :`, error);
+    }
+
     const aucunSucces = entrees.every((e) => e.status === "error");
 
     return NextResponse.json({
@@ -85,6 +100,7 @@ export async function GET(request) {
       ingestion,
       reference,
       erreurReference,
+      couverture,
     }, { status: aucunSucces ? 500 : 200 });
   } catch (error) {
     console.error(`[bc-flux] ${banque} :`, error);
