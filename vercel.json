@@ -1,3 +1,28 @@
 {
-  "crons": []
+  "crons": [
+    { "path": "/api/cron/bc-flux/Fed", "schedule": "0 0 * * *" },
+    { "path": "/api/cron/bc-flux/ECB", "schedule": "0 0 * * *" },
+    { "path": "/api/cron/bc-flux/BoE", "schedule": "0 0 * * *" },
+    { "path": "/api/cron/bc-flux/Fed", "schedule": "0 6 * * *" },
+    { "path": "/api/cron/bc-flux/ECB", "schedule": "0 6 * * *" },
+    { "path": "/api/cron/bc-flux/BoE", "schedule": "0 6 * * *" },
+    { "path": "/api/cron/bc-flux/Fed", "schedule": "0 12 * * *" },
+    { "path": "/api/cron/bc-flux/ECB", "schedule": "0 12 * * *" },
+    { "path": "/api/cron/bc-flux/BoE", "schedule": "0 12 * * *" },
+    { "path": "/api/cron/bc-flux/Fed", "schedule": "0 18 * * *" },
+    { "path": "/api/cron/bc-flux/ECB", "schedule": "0 18 * * *" },
+    { "path": "/api/cron/bc-flux/BoE", "schedule": "0 18 * * *" },
+    { "path": "/api/cron/bc-state/Fed", "schedule": "0 1 * * *" },
+    { "path": "/api/cron/bc-state/ECB", "schedule": "0 1 * * *" },
+    { "path": "/api/cron/bc-state/BoE", "schedule": "0 1 * * *" },
+    { "path": "/api/cron/bc-state/Fed", "schedule": "0 7 * * *" },
+    { "path": "/api/cron/bc-state/ECB", "schedule": "0 7 * * *" },
+    { "path": "/api/cron/bc-state/BoE", "schedule": "0 7 * * *" },
+    { "path": "/api/cron/bc-state/Fed", "schedule": "0 13 * * *" },
+    { "path": "/api/cron/bc-state/ECB", "schedule": "0 13 * * *" },
+    { "path": "/api/cron/bc-state/BoE", "schedule": "0 13 * * *" },
+    { "path": "/api/cron/bc-state/Fed", "schedule": "0 19 * * *" },
+    { "path": "/api/cron/bc-state/ECB", "schedule": "0 19 * * *" },
+    { "path": "/api/cron/bc-state/BoE", "schedule": "0 19 * * *" }
+  ]
 }
