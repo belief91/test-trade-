@@ -46,6 +46,7 @@ export default function BankCentralPage() {
       <EtatBanqueCentrale banque="Fed" />
       <EtatBanqueCentrale banque="ECB" />
       <EtatBanqueCentrale banque="BoE" />
+      <EtatBanqueCentrale banque="BoC" />
 
       <button
         onClick={lancerScraping}
