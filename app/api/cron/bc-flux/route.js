@@ -36,7 +36,7 @@ import { executerFlux } from "../../../../lib/bc-state/bc-flux";
 
 export const maxDuration = 120;
 
-const BANQUES_FLUX = ["Fed", "ECB", "BoE"];
+const BANQUES_FLUX = ["Fed", "ECB", "BoE", "BoC"];
 
 export async function GET(request) {
   const authHeader = request.headers.get("authorization") || "";

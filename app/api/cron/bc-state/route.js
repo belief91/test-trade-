@@ -9,7 +9,7 @@
 // lib/bc-state/bc-contexte.js. La logique d'analyse vit dans
 // lib/bc-state/bc-analyse.js (partagee avec scripts/test-bc-state-fed.js).
 //
-// PERIMETRE : Fed, ECB, BoE. Une banque de plus = une entree dans BANQUES, une fois son
+// PERIMETRE : Fed, ECB, BoE, BoC. Une banque de plus = une entree dans BANQUES, une fois son
 // flux (/api/cron/bc-flux) en place. GET ?banque=ECB n'analyse qu'une banque (le
 // workflow lance une banque par job : deux appels IA ne tiennent pas dans maxDuration) ;
 // sans parametre : BANQUES_PAR_DEFAUT (Fed seule, comportement historique : une
@@ -35,7 +35,7 @@ import { analyserBc, MODELE_TEST_PAR_DEFAUT } from "../../../../lib/bc-state/bc-
 
 export const maxDuration = 120;
 
-const BANQUES = ["Fed", "ECB", "BoE"];
+const BANQUES = ["Fed", "ECB", "BoE", "BoC"];
 const BANQUES_PAR_DEFAUT = ["Fed"];
 
 export async function GET(request) {
