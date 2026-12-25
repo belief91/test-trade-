@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { construireContexteReference, construireCouverture, PLAFOND_PHRASES_CONTEXTE } from "../lib/bc-state/bc-contexte-reference.js";
-import { assemblerPaquet } from "../lib/bc-state/bc-daily-package.js";
+import { assemblerPaquet, VERSION_PREUVES_ETABLIES } from "../lib/bc-state/bc-daily-package.js";
 import { numeroterPaquet, verifierPreuves } from "../lib/bc-state/bc-preuves.js";
 import { libelleSource } from "../lib/bc-state/bc-etat-texte.js";
 import fs from "node:fs";
@@ -75,7 +75,7 @@ await test("paquet ECB : contexte marque en tete de newDocuments, jamais compte 
 });
 
 await test("migration : un etat ECB sans contexteHashes renvoie la reference UNE fois ; ensuite, plus de contexte", () => {
-  const etat = { referenceDateUtilisee: REF_DATE, preuvesEtablies: [], documentsAnalyses: [], updatedAt: "2026-12-20T05:00:00.000Z", dernierSignal: "x" };
+  const etat = { referenceDateUtilisee: REF_DATE, preuvesEtablies: [], versionPreuvesEtablies: VERSION_PREUVES_ETABLIES, documentsAnalyses: [], updatedAt: "2026-12-20T05:00:00.000Z", dernierSignal: "x" };
   const p1 = assemblerPaquet({ banque: "ECB", reference: REFERENCE, etatPrecedent: etat, documents: DOCS });
   assert.ok(p1 && p1.meta.referenceEnvoyeeEnEntier && p1.newDocuments.some((d) => d.contexte));
   const etatApres = { ...etat, contexteHashes: p1.meta.contexteHashes, documentsAnalyses: [...p1.meta.hashesNouveauxDocuments] };
@@ -86,6 +86,20 @@ await test("migration : un etat ECB sans contexteHashes renvoie la reference UNE
   assert.ok(!p3.meta.referenceEnvoyeeEnEntier);
   assert.ok(p3.newDocuments.every((d) => !d.contexte));
   assert.deepEqual(p3.meta.contexteHashes, p1.meta.contexteHashes);          // conserve entre deux envois
+});
+
+await test("un document de contexte jamais envoye declenche l'envoi (compte rendu ingere apres coup) ; les doublons d'URL // vs / comptent une fois", () => {
+  const etat = { referenceDateUtilisee: REF_DATE, preuvesEtablies: [], versionPreuvesEtablies: VERSION_PREUVES_ETABLIES, documentsAnalyses: [], updatedAt: "2026-12-20T05:00:00.000Z", dernierSignal: "x" };
+  const p1 = assemblerPaquet({ banque: "ECB", reference: REFERENCE, etatPrecedent: etat, documents: DOCS });
+  const etatApres = { ...etat, contexteHashes: p1.meta.contexteHashes, documentsAnalyses: [...p1.meta.hashesNouveauxDocuments] };
+  const ancienneCopie = doc("beigeBook", "Wed, 18 Nov 2026 00:00:00 GMT", { hash: "fsr-ancienne-copie", source: "https://www.ecb.europa.eu//press/fsr/x.html", lastSeenAt: "2026-11-23T00:00:00Z" });
+  const recente = doc("beigeBook", "Wed, 18 Nov 2026 00:00:00 GMT", { hash: "fsr-recente", source: "https://www.ecb.europa.eu/press/fsr/x.html", lastSeenAt: "2026-12-24T00:00:00Z" });
+  const docs = [...DOCS.filter((d) => d.categorie !== "beigeBook"), ancienneCopie, recente];
+  const p = assemblerPaquet({ banque: "ECB", reference: REFERENCE, etatPrecedent: etatApres, documents: docs });
+  assert.ok(p && p.meta.referenceEnvoyeeEnEntier, "un contexte jamais envoye doit declencher l'analyse");
+  const fsr = p.newDocuments.filter((d) => d.contexte && d.categorie === "beigeBook");
+  assert.equal(fsr.length, 1, "une seule copie du meme document");
+  assert.ok(p.meta.contexteHashes.includes("fsr-recente") && !p.meta.contexteHashes.includes("fsr-ancienne-copie"));
 });
 
 await test("preuves et libelles : un document de contexte est verifiable et lisible sur le site", () => {
