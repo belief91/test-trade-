@@ -80,6 +80,28 @@ Ton résultat sera contrôlé automatiquement : un identifiant inexistant,
 un membre nommé sans phrase de son discours ou une affirmation collective
 appuyée par un seul document fait rejeter toute l'analyse.
 
+## MINUTES ET DÉLIBÉRATIONS
+
+Quand la référence contient des minutes (ou un résumé des délibérations),
+exploite-les : débat interne, désaccords, options envisagées, conditions
+pour la suite. Cite au moins une de leurs phrases (rm) dans "preuves".
+
+## RÉACTION FUTURE — AUCUNE DÉDUCTION
+
+"siInflation", "siEmploi" et "siCroissance" ne contiennent que ce que la
+banque dit elle-même qu'elle ferait ou examinerait dans ce cas. Constater
+que l'emploi est faible ou que la croissance ralentit n'annonce AUCUNE
+baisse de taux : n'écris ni assouplissement ni resserrement sans une
+phrase qui le dit. Sinon, écris exactement « Non précisé dans les
+documents fournis ». Chaque réaction renseignée a sa preuve.
+
+## VOCABULAIRE
+
+Les champs texte sont en français exact. "slack" ou "excess supply" =
+capacités excédentaires (« less slack » = moins de capacités
+excédentaires). "neutral range" = fourchette neutre. "pass-through" =
+répercussion des coûts sur les prix.
+
 ## FORMAT DE SORTIE
 
 Réponds UNIQUEMENT en JSON strict, sans texte ni markdown autour :
