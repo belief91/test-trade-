@@ -78,7 +78,7 @@ await test("migration : un etat ECB sans contexteHashes renvoie la reference UNE
   const etat = { referenceDateUtilisee: REF_DATE, preuvesEtablies: [], versionPreuvesEtablies: VERSION_PREUVES_ETABLIES, documentsAnalyses: [], updatedAt: "2026-12-20T05:00:00.000Z", dernierSignal: "x" };
   const p1 = assemblerPaquet({ banque: "ECB", reference: REFERENCE, etatPrecedent: etat, documents: DOCS });
   assert.ok(p1 && p1.meta.referenceEnvoyeeEnEntier && p1.newDocuments.some((d) => d.contexte));
-  const etatApres = { ...etat, contexteHashes: p1.meta.contexteHashes, documentsAnalyses: [...p1.meta.hashesNouveauxDocuments] };
+  const etatApres = { ...etat, contexteHashes: p1.meta.contexteHashes, documentsAnalyses: [...p1.meta.documentsAnalysesCumul, ...p1.meta.hashesNouveauxDocuments] }; // comme bc-analyse
   const p2 = assemblerPaquet({ banque: "ECB", reference: REFERENCE, etatPrecedent: etatApres, documents: DOCS });
   assert.equal(p2, null, "plus rien a analyser : l'IA n'est pas rappelee");
   const nouveau = [...DOCS, doc("discours", "Mon, 21 Dec 2026 10:00:00 +0100", { locuteur: "Lane" })];
@@ -91,7 +91,7 @@ await test("migration : un etat ECB sans contexteHashes renvoie la reference UNE
 await test("un document de contexte jamais envoye declenche l'envoi (compte rendu ingere apres coup) ; les doublons d'URL // vs / comptent une fois", () => {
   const etat = { referenceDateUtilisee: REF_DATE, preuvesEtablies: [], versionPreuvesEtablies: VERSION_PREUVES_ETABLIES, documentsAnalyses: [], updatedAt: "2026-12-20T05:00:00.000Z", dernierSignal: "x" };
   const p1 = assemblerPaquet({ banque: "ECB", reference: REFERENCE, etatPrecedent: etat, documents: DOCS });
-  const etatApres = { ...etat, contexteHashes: p1.meta.contexteHashes, documentsAnalyses: [...p1.meta.hashesNouveauxDocuments] };
+  const etatApres = { ...etat, contexteHashes: p1.meta.contexteHashes, documentsAnalyses: [...p1.meta.documentsAnalysesCumul, ...p1.meta.hashesNouveauxDocuments] }; // comme bc-analyse
   const ancienneCopie = doc("beigeBook", "Wed, 18 Nov 2026 00:00:00 GMT", { hash: "fsr-ancienne-copie", source: "https://www.ecb.europa.eu//press/fsr/x.html", lastSeenAt: "2026-11-23T00:00:00Z" });
   const recente = doc("beigeBook", "Wed, 18 Nov 2026 00:00:00 GMT", { hash: "fsr-recente", source: "https://www.ecb.europa.eu/press/fsr/x.html", lastSeenAt: "2026-12-24T00:00:00Z" });
   const docs = [...DOCS.filter((d) => d.categorie !== "beigeBook"), ancienneCopie, recente];
