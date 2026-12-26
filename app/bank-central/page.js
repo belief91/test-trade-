@@ -1,4 +1,3 @@
-// app/bank-central/page.js
 "use client";
 
 import { useState } from "react";
@@ -47,6 +46,7 @@ export default function BankCentralPage() {
       <EtatBanqueCentrale banque="ECB" />
       <EtatBanqueCentrale banque="BoE" />
       <EtatBanqueCentrale banque="BoC" />
+      <EtatBanqueCentrale banque="BoJ" />
 
       <button
         onClick={lancerScraping}
