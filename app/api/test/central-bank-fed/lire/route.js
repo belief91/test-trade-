@@ -12,6 +12,10 @@
 import { NextResponse } from "next/server";
 import { lireJSONDepuisR2 } from "../../../../../lib/r2-client";
 
+// Sans ceci, Next pre-genere la reponse au build : au-dela de 20 Mo, Vercel refuse TOUT le deploiement
+// (FALLBACK_BODY_TOO_LARGE, 26/12/2026). La route est lue a la demande.
+export const dynamic = "force-dynamic";
+
 const CLE_R2_TEST = "test/central-bank-fed.json";
 
 export async function GET() {
