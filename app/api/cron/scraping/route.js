@@ -48,6 +48,11 @@ export async function GET(request) {
       throw new Error(renderError || "Le service Render a renvoyé une erreur");
     }
 
+    // Garde-fou : ne jamais vider la table si le scraping ne rapporte rien.
+    if (!Array.isArray(evenements) || evenements.length === 0) {
+      throw new Error("Scraping vide : table CentralBankCalendar conservée");
+    }
+
     const CentralBankCalendar = Parse.Object.extend("CentralBankCalendar");
 
     // Nettoyage : supprime toutes les entrées existantes avant de
