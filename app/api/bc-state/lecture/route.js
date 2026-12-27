@@ -19,6 +19,7 @@
 import { NextResponse } from "next/server";
 import { lireBcState } from "../../../../lib/bc-state/bc-state";
 import { formaterEtatBc, vueEnTexte, dateHeureMadagascarFr } from "../../../../lib/bc-state/bc-etat-texte";
+import { completerVue } from "../../../../lib/bc-state/bc-change";
 import { lireTentatives, echecEnCours } from "../../../../lib/bc-state/bc-tentatives";
 import { DEVISE_TO_BANQUE } from "../../../../lib/central-bank-keywords";
 
@@ -47,7 +48,7 @@ export async function GET(request) {
       );
     }
 
-    const vue = formaterEtatBc(etat);
+    const vue = completerVue(formaterEtatBc(etat), etat);
 
     // Echec d'analyse en cours (plafond de tentatives, bc-tentatives.js) : le dernier etat
     // valide reste affiche, mais l'echec n'est plus silencieux. Information facultative :

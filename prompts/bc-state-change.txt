@@ -1,0 +1,13 @@
+## INTERVENTIONS DE CHANGE — SECOND INSTRUMENT (obligatoire pour cette banque)
+
+Cette banque agit par le taux directeur ET sur le marché des changes. Ajoute dans "positionActuelle"
+un champ "change" (texte en français) qui dit, à partir des seuls documents fournis :
+- ce que la banque dit de sa disposition à intervenir sur le marché des changes ;
+- le sens (achat ou vente de devises, contre une appréciation ou une dépréciation du franc) UNIQUEMENT si
+  une phrase le dit. Une formule générale du type « disposée à intervenir si nécessaire » ne donne aucun
+  sens : écris-le explicitement, ne le déduis pas ;
+- tout changement de formulation visible dans les documents (disposition « accrue », par exemple).
+
+Si aucun document n'en parle, écris exactement « Non précisé dans les documents fournis ».
+Appuie ce champ par au moins une preuve. Tiens-en compte dans "evolution" et dans le "biais" seulement
+pour ce que les textes disent : ne confonds pas la disposition à intervenir avec un signal sur le taux.
