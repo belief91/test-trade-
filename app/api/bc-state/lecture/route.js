@@ -20,6 +20,9 @@ import { NextResponse } from "next/server";
 import { lireBcState } from "../../../../lib/bc-state/bc-state";
 import { formaterEtatBc, vueEnTexte, dateHeureMadagascarFr } from "../../../../lib/bc-state/bc-etat-texte";
 import { completerVue } from "../../../../lib/bc-state/bc-change";
+import { completerSources } from "../../../../lib/bc-state/bc-sources";
+import { lireBcReference } from "../../../../lib/bc-state/bc-reference";
+import { lireBcDocuments } from "../../../../lib/bc-state/bc-documents";
 import { lireTentatives, echecEnCours } from "../../../../lib/bc-state/bc-tentatives";
 import { DEVISE_TO_BANQUE } from "../../../../lib/central-bank-keywords";
 
@@ -48,7 +51,15 @@ export async function GET(request) {
       );
     }
 
-    const vue = completerVue(formaterEtatBc(etat), etat);
+    let vue = completerVue(formaterEtatBc(etat), etat);
+
+    // Liens et dates des sources : facultatif, ne doit jamais empecher d'afficher l'etat
+    try {
+      const [reference, documents] = await Promise.all([lireBcReference(banque), lireBcDocuments(banque)]);
+      vue = completerSources(vue, etat, reference, documents);
+    } catch (err) {
+      console.error(`[bc-state/lecture] ${banque} : sources non completees :`, err.message);
+    }
 
     // Echec d'analyse en cours (plafond de tentatives, bc-tentatives.js) : le dernier etat
     // valide reste affiche, mais l'echec n'est plus silencieux. Information facultative :
