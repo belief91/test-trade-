@@ -15,12 +15,21 @@ import {
 } from "../../../lib/geopolitics-pipeline-service";
 import { filtrerArticlesPertinentsTrading } from "../../../lib/geopolitics-filter-service";
 import { ecrireJSONDansR2, genererCleDuJour } from "../../../lib/r2-client";
+import { GET as synchroniserCalendrier } from "../central-bank-calendar/route";
 
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
 export const maxDuration = 60;
 
-export async function GET() {
+export async function GET(request) {
+  // Ce cron passe toutes les 4 h : il synchronise aussi le calendrier (l'API ne remonte que 6 h).
+  const calendrier = synchroniserCalendrier(new Request(new URL("/api/central-bank-calendar", request.url)));
+  const reponse = await actualites();
+  await calendrier;
+  return reponse;
+}
+
+async function actualites() {
   try {
     const renderUrl = process.env.RENDER_SCRAPER_URL;
     const renderSecret = process.env.RENDER_SCRAPER_SECRET;
