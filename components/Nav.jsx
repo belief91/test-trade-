@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, BookOpen, Target, NotebookPen, Sun, Moon, Image as ImageIcon, Calculator, LogOut, LineChart, Calendar, TrendingUp, Landmark, Sparkles, Globe, Upload } from "lucide-react";
+import { LayoutDashboard, BookOpen, Target, NotebookPen, Sun, Moon, Image as ImageIcon, Calculator, LogOut, LineChart, Calendar, TrendingUp, Landmark, Sparkles, Globe, Upload, Gauge } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { logout } from "../lib/auth";
 
@@ -15,7 +15,8 @@ const LINKS = [
   { href: "/review", label: "Revue", icon: NotebookPen },
   { href: "/cot", label: "COT", icon: LineChart },
   { href: "/courbe-de-taux", label: "Courbe de taux", icon: TrendingUp },
-  { href: "/central-bank-calendar", label: "Calendrier BC", icon: Calendar },
+  { href: "/central-bank-calendar", label: "Calendrier éco", icon: Calendar },
+  { href: "/sentiment", label: "Sentiment", icon: Gauge },
   { href: "/bank-central", label: "Banque Centrale", icon: Landmark },
   { href: "/actu-geopolitique", label: "Actu Géopolitique", icon: Globe },
   { href: "/synthese", label: "Synthèse IA", icon: Sparkles },
