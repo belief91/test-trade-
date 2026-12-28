@@ -1,30 +1,13 @@
 // app/api/cron/central-bank-migrer-archive/route.js
 //
-// Route de migration/rejeu (29/08) — répond au "problème majeur" : le
-// pipeline banque centrale ne peut être validé qu'en attendant un vrai
-// événement, rare et imprévisible. Cette route reconstruit l'archive R2
-// par devise à partir de TOUT ce qui est déjà "done" dans Back4App,
-// sans re-scraper. Idempotente, rejouable à tout moment.
-//
-// FIX QUALITÉ (29/08) : première version migrait aveuglément toute
-// entrée "done", sans vérifier la qualité du contenu. Confirmé en
-// production : l'entrée "fomc minutes" du 19/08 n'a qu'UNE phrase — la
-// mention légale de fin de document ("The descriptions of economic and
-// financial conditions...ˮ), pas le contenu réel. Cause identifiée :
-// cette entrée a été scrapée le 19/08, DEUX JOURS AVANT le fix du 21/08
-// ("minutes FOMC suit le vrai lien du document au lieu du communiqué
-// d'annonce") — un bug déjà corrigé, mais dont le résultat pourri est
-// resté figé "done" dans Back4App depuis, jamais retraité.
-//
-// Cette route ne re-scrape rien (par design), donc elle ne peut pas
-// corriger le contenu lui-même — mais elle peut au moins refuser de
-// propager un résultat manifestement insuffisant vers l'archive R2.
-// Seuil : au moins 3 phrases retenues (le même ordre de grandeur que
-// les cas valides observés : 57 phrases pour un discours, plusieurs
-// dizaines pour un vrai document de minutes). Une entrée sous ce seuil
-// est ignorée et listée séparément dans la réponse, pour rester visible
-// au lieu de disparaître silencieusement.
+// Migration/rejeu : reconstruit l'archive R2 par devise à partir de tout ce
+// qui est déjà "done" dans Back4App, sans re-scraper. Idempotente, rejouable.
+// Les entrées de moins de 3 phrases (scraping incomplet, ex. mention légale
+// seule) ne sont pas migrées et sont listées dans la réponse.
 const SEUIL_MIN_PHRASES = 3;
+
+// Sans ceci, Next exécute la migration pendant le build.
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const { recupererTousLesEvenementsDone } = await import("../../../../lib/central-bank-pipeline-service");
