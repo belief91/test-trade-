@@ -15,6 +15,9 @@ export default function AuthGate({ children }) {
 
   useEffect(() => {
     const user = Parse.User.current();
+    // Cookie lu par middleware.js pour les routes protegees
+    const token = user ? encodeURIComponent(user.getSessionToken()) : "";
+    document.cookie = `bx_session=${token}; path=/api; SameSite=Strict; Secure; max-age=${token ? 2592000 : 0}`;
     const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
 
     if (!user && !isPublicRoute) {
