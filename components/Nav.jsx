@@ -16,7 +16,7 @@ const LINKS = [
   { href: "/cot", label: "COT", icon: LineChart },
   { href: "/courbe-de-taux", label: "Courbe de taux", icon: TrendingUp },
   { href: "/central-bank-calendar", label: "Calendrier éco", icon: Calendar },
-  { href: "/sentiment", label: "Sentiment", icon: Gauge },
+  { href: "/outils", label: "Outils", icon: Gauge },
   { href: "/bank-central", label: "Banque Centrale", icon: Landmark },
   { href: "/actu-geopolitique", label: "Actu Géopolitique", icon: Globe },
   { href: "/synthese", label: "Synthèse IA", icon: Sparkles },
