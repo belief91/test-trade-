@@ -40,6 +40,14 @@ export async function GET(request) {
     });
   }
 
+  // La date du jour change a minuit : une execution en retard (GitHub Actions peut
+  // glisser de plusieurs heures) lisait le dossier R2 du lendemain, encore vide.
+  // Hors 22h-23h59 GMT+3 on ne fait rien, sauf lancement manuel avec ?force=1.
+  const heureGMT3 = new Date(Date.now() + 3 * 3600 * 1000).getUTCHours();
+  if (heureGMT3 < 22 && new URL(request.url).searchParams.get("force") !== "1") {
+    return NextResponse.json({ success: true, ignore: true, message: `Hors créneau (${heureGMT3}h GMT+3) — ajouter ?force=1 pour forcer` });
+  }
+
   try {
     const dateStr = dateDuJourGMT3();
 

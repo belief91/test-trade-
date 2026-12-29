@@ -55,6 +55,7 @@
     { "path": "/api/cron/bc-state/BoC", "schedule": "0 19 * * *" },
     { "path": "/api/cron/bc-state/BoJ", "schedule": "0 19 * * *" },
     { "path": "/api/cron/bc-state/RBA", "schedule": "0 19 * * *" },
-    { "path": "/api/cron/bc-state/SNB", "schedule": "0 19 * * *" }
+    { "path": "/api/cron/bc-state/SNB", "schedule": "0 19 * * *" },
+    { "path": "/api/cron/synthese-quotidienne", "schedule": "0 20 * * 1-5" }
   ]
 }
