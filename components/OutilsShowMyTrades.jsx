@@ -4,11 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import SentimentMyfxbook from "./SentimentMyfxbook.jsx";
 
-// Pages officielles ShowMyTrades affichées telles quelles (rien n'est copié ni scrapé).
+// Sentiment : API Myfxbook. Autres onglets : pages officielles ShowMyTrades en cadre.
 // Le calendrier a sa propre page, alimentée par leur API publique.
 const OUTILS = [
-  ["forex-sentiment", "Sentiment"],
-  ["myfxbook", "Sentiment Myfxbook (test)"],
+  ["myfxbook", "Sentiment"],
   ["position-size-calculator", "Taille de position"],
   ["pip-calculator", "Pips"],
   ["profit-calculator", "Profit"],

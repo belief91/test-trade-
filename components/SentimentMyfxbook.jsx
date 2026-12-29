@@ -4,6 +4,18 @@ import { useState, useEffect } from "react";
 
 const cell = { padding: "0.5rem 0.7rem", textAlign: "left", borderTop: "1px solid var(--border)" };
 
+// [drapeau, signe monétaire] par code ISO
+const DEVISES = {
+  EUR: ["🇪🇺", "€"], USD: ["🇺🇸", "$"], GBP: ["🇬🇧", "£"], JPY: ["🇯🇵", "¥"], CHF: ["🇨🇭", "Fr"],
+  CAD: ["🇨🇦", "C$"], AUD: ["🇦🇺", "A$"], NZD: ["🇳🇿", "NZ$"], XAU: ["🥇", "Au"], XAG: ["🥈", "Ag"],
+};
+
+export function symboles(paire) {
+  const base = DEVISES[paire.slice(0, 3)];
+  const cotation = DEVISES[paire.slice(3, 6)];
+  return paire.length === 6 && base && cotation ? `${base[0]}${cotation[0]} ${base[1]}/${cotation[1]}` : "";
+}
+
 export default function SentimentMyfxbook() {
   const [etat, setEtat] = useState(null);
 
@@ -21,7 +33,7 @@ export default function SentimentMyfxbook() {
         <thead><tr>{["Paire", "Acheteurs", "Vendeurs"].map((t) => <th key={t} style={cell}>{t}</th>)}</tr></thead>
         <tbody>
           {etat.data.map((s) => (
-            <tr key={s.paire}><td style={cell}>{s.paire}</td><td style={cell}>{s.acheteurs} %</td><td style={cell}>{s.vendeurs} %</td></tr>
+            <tr key={s.paire}><td style={cell}><strong>{s.paire}</strong><br /><span style={{ fontSize: 12, color: "var(--muted)" }}>{symboles(s.paire)}</span></td><td style={cell}>{s.acheteurs} %</td><td style={cell}>{s.vendeurs} %</td></tr>
           ))}
         </tbody>
       </table>
