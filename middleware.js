@@ -6,6 +6,7 @@ export const config = {
   matcher: [
     "/api/admin/assembler-json-jour",
     "/api/admin/categoriser-reponse-chat",
+    "/api/central-bank-calendar/import",
     "/api/pipeline/run",
     "/api/cron/central-bank-migrer-archive",
   ],
@@ -33,7 +34,12 @@ export async function middleware(request) {
   if (secret && request.headers.get("authorization") === `Bearer ${secret}`) return NextResponse.next();
 
   const token = request.cookies.get("bx_session")?.value;
-  if (token && (await sessionValide(decodeURIComponent(token)))) return NextResponse.next();
+  if (token && (await sessionValide(decodeURIComponent(token)))) {
+    // La route d'import attend le secret : on l'ajoute côté serveur pour une session valide.
+    const headers = new Headers(request.headers);
+    if (secret) headers.set("authorization", `Bearer ${secret}`);
+    return NextResponse.next({ request: { headers } });
+  }
 
   return NextResponse.json({ error: "Non autorisé : reconnecte-toi puis réessaie." }, { status: 401 });
 }

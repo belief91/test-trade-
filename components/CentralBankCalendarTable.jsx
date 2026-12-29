@@ -7,6 +7,7 @@ const cell = { padding: "0.55rem 0.7rem", fontSize: "0.85rem", textAlign: "left"
 
 export default function CentralBankCalendarTable() {
   const [evenements, setEvenements] = useState([]);
+  const [trous, setTrous] = useState([]);
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState(null);
   const [devise, setDevise] = useState("Toutes");
@@ -19,6 +20,7 @@ export default function CentralBankCalendarTable() {
       const json = await (await fetch("/api/central-bank-calendar?lecture=1")).json();
       if (!json.success) throw new Error(json.error);
       setEvenements(json.data);
+      setTrous(json.trous || []);
     } catch (e) {
       setErreur(e.message);
     } finally {
@@ -41,6 +43,12 @@ export default function CentralBankCalendarTable() {
         <button className="btn-primary" onClick={charger} disabled={chargement}>{chargement ? "Chargement..." : "Recharger"}</button>
       </div>
       {erreur && <p style={{ color: "var(--loss)" }}>Erreur : {erreur}</p>}
+      {trous.length > 0 && (
+        <div style={{ color: "var(--loss)", marginBottom: 12, fontSize: 13 }}>
+          {trous.length} résultat(s) manquant(s) sur 7 jours, à rattraper avec l'import ci-dessous :
+          <ul>{trous.slice(0, 10).map((e, i) => <li key={i}>{e.date} {e.heureGmt3} {e.devise} {e.evenement}</li>)}</ul>
+        </div>
+      )}
       <div style={{ overflowX: "auto" }}>
         <table style={{ width: "100%", borderCollapse: "collapse" }}>
           <thead>

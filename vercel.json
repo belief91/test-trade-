@@ -68,6 +68,18 @@
     { "path": "/api/cot/analysis", "schedule": "0 5 * * *" },
     { "path": "/api/cot/analysis", "schedule": "0 16 * * *" },
     { "path": "/api/bond-yields/analysis", "schedule": "0 6 * * *" },
-    { "path": "/api/bond-yields/analysis", "schedule": "0 16 * * *" }
+    { "path": "/api/bond-yields/analysis", "schedule": "0 16 * * *" },
+    { "path": "/api/central-bank-calendar", "schedule": "0 1 * * *" },
+    { "path": "/api/central-bank-calendar", "schedule": "0 3 * * *" },
+    { "path": "/api/central-bank-calendar", "schedule": "0 5 * * *" },
+    { "path": "/api/central-bank-calendar", "schedule": "0 7 * * *" },
+    { "path": "/api/central-bank-calendar", "schedule": "0 9 * * *" },
+    { "path": "/api/central-bank-calendar", "schedule": "0 11 * * *" },
+    { "path": "/api/central-bank-calendar", "schedule": "0 13 * * *" },
+    { "path": "/api/central-bank-calendar", "schedule": "0 15 * * *" },
+    { "path": "/api/central-bank-calendar", "schedule": "0 17 * * *" },
+    { "path": "/api/central-bank-calendar", "schedule": "0 19 * * *" },
+    { "path": "/api/central-bank-calendar", "schedule": "0 21 * * *" },
+    { "path": "/api/central-bank-calendar", "schedule": "0 23 * * *" }
   ]
 }

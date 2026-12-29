@@ -5,7 +5,7 @@ import { lireCalendrierSMT } from "../../../lib/calendrier-smt-service.js";
 import Parse from "../../../lib/back4app-server.js";
 import { ecrireJSONDansR2, lireJSONDepuisR2, genererCleDuJour } from "../../../lib/r2-client";
 import { construireContexteMacroDuJour } from "../../../lib/macro-consolidator-service";
-import { fusionnerDansArchiveCalendrier, fusionnerEvenements, enregistrerEvenementsTraites } from "../../../lib/calendrier-archive-r2";
+import { fusionnerDansArchiveCalendrier, fusionnerEvenements, enregistrerEvenementsTraites, lireArchiveCalendrier } from "../../../lib/calendrier-archive-r2";
 
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
@@ -37,12 +37,23 @@ async function lireOuNull(cle) {
   catch (e) { if (e?.name === "NoSuchKey") return null; throw e; }
 }
 
+// Trou : publié depuis plus de 6 h (hors fenêtre de l'API), chiffré, mais sans résultat archivé.
+async function chercherTrous() {
+  const maintenant = Date.now();
+  return (await lireArchiveCalendrier()).filter((e) => {
+    const age = maintenant - e.ts * 1000;
+    return age > 6 * 3600 * 1000 && age < 7 * 86400 * 1000 && !e.reel && (e.consensus || e.precedent);
+  });
+}
+
 export async function GET(request) {
   const lecture = new URL(request.url).searchParams.get("lecture") === "1";
   try {
     if (lecture) {
       const data = await lireCalendrierSMT({ impact: "high,medium" });
-      return NextResponse.json({ success: true, count: data.length, data });
+      let trous = [];
+      try { trous = await chercherTrous(); } catch (e) { console.error("Calendrier, contrôle des trous :", e.message); }
+      return NextResponse.json({ success: true, count: data.length, data, trous });
     }
     const evenements = await lireCalendrierSMT();
     const back4app = await syncBack4App(evenements);
