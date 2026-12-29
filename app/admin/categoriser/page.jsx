@@ -1,33 +1,18 @@
 "use client";
 
-// app/admin/categoriser/page.jsx
-//
-// FIX (15/09) : le secret est maintenant lu directement depuis le DOM au
-// moment du clic (via useRef), plus depuis le state React seul. Cause
-// probable du "Unauthorized" observé : l'autocomplétion du navigateur
-// remplit visuellement le champ sans toujours déclencher l'événement
-// onChange qui synchronise le state React — fréquent sur mobile/tablette.
-// Lire .value directement au clic élimine ce risque, peu importe
-// comment le champ a été rempli.
-
-import { useState, useRef } from "react";
+import { useState } from "react";
 
 export default function PageCategoriser() {
-  const secretRef = useRef(null);
-
   // --- Téléchargement ---
   const [telechargementEnCours, setTelechargementEnCours] = useState(false);
   const [erreurTelechargement, setErreurTelechargement] = useState(null);
 
   async function telecharger() {
-    const secret = secretRef.current?.value || "";
     setTelechargementEnCours(true);
     setErreurTelechargement(null);
 
     try {
-      const res = await fetch("/api/admin/assembler-json-jour", {
-        headers: { Authorization: `Bearer ${secret}` },
-      });
+      const res = await fetch("/api/admin/assembler-json-jour");
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -62,7 +47,6 @@ export default function PageCategoriser() {
   const [erreurEnvoi, setErreurEnvoi] = useState(null);
 
   async function envoyer() {
-    const secret = secretRef.current?.value || "";
     setEnvoiEnCours(true);
     setResultat(null);
     setErreurEnvoi(null);
@@ -71,8 +55,7 @@ export default function PageCategoriser() {
       const res = await fetch("/api/admin/categoriser-reponse-chat", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${secret}`,
+          "Content-Type": "application/json"
         },
         body: JSON.stringify({ texteReponse }),
       });
@@ -93,17 +76,6 @@ export default function PageCategoriser() {
 
   return (
     <div className="max-w-3xl mx-auto p-6 space-y-8">
-      <div>
-        <label className="block text-sm font-medium mb-1">Secret (CRON_SECRET)</label>
-        <input
-          type="password"
-          ref={secretRef}
-          defaultValue=""
-          className="w-full border rounded px-3 py-2"
-          placeholder="Colle le secret ici — utilisé pour les deux étapes ci-dessous"
-        />
-      </div>
-
       {/* ÉTAPE 1 — Téléchargement */}
       <div className="space-y-2 border-t pt-6">
         <h2 className="text-lg font-semibold">1. Télécharger le document du jour</h2>

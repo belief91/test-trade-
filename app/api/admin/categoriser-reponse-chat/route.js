@@ -1,26 +1,10 @@
-// app/api/admin/categoriser-reponse-chat/route.js
-//
-// MÉTHODE GRATUITE : point de dépôt pour la réponse collée depuis
-// Claude chat. Extrait MACRO/BC (archivage) et FUSION (dashboard),
-// via lib/categorisation-reponse-service.js.
-//
-// Requête attendue : POST, body JSON { "texteReponse": "..." },
-// header Authorization: Bearer <CRON_SECRET> (même secret que les
-// autres routes admin/cron, pour rester cohérent).
-
+// MÉTHODE GRATUITE. Accès contrôlé par middleware.js (session ou CRON_SECRET).
 import { NextResponse } from "next/server";
 import { traiterReponseChat } from "../../../../lib/categorisation-reponse-service";
 
 export const maxDuration = 30;
 
 export async function POST(request) {
-  const authHeader = request.headers.get("authorization") || "";
-  const cronSecret = process.env.CRON_SECRET;
-
-  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
   try {
     const body = await request.json();
     const { texteReponse } = body;

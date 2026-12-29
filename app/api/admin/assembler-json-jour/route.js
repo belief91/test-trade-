@@ -1,25 +1,12 @@
-// app/api/admin/assembler-json-jour/route.js
-//
-// MÉTHODE GRATUITE : génère le document du jour (5 prompts remplis +
-// prompt de fusion) et le renvoie en téléchargement direct, prêt à
-// uploader dans Claude.ai (chat).
-//
-// Protection : même secret que la route cron, pour rester cohérent avec
-// l'existant plutôt que d'inventer un nouveau mécanisme d'auth.
-
+// MÉTHODE GRATUITE. Accès contrôlé par middleware.js (session ou CRON_SECRET).
 import { NextResponse } from "next/server";
 import { assemblerDocumentDuJour } from "../../../../lib/assemblage-manuel-service";
 
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 export const maxDuration = 30;
 
-export async function GET(request) {
-  const authHeader = request.headers.get("authorization") || "";
-  const cronSecret = process.env.CRON_SECRET;
-
-  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
+export async function GET() {
   try {
     const { dateStr, promptComplet } = await assemblerDocumentDuJour();
 

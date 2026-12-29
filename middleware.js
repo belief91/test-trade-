@@ -1,11 +1,11 @@
-// Protege les routes declenchees a la main (credit IA, scraping, ecritures) :
+// Protege les routes declenchees a la main (scraping, ecritures) :
 // session Back4App valide (cookie pose par AuthGate) ou CRON_SECRET.
 import { NextResponse } from "next/server";
 
 export const config = {
   matcher: [
-    "/api/cot/analyse",
-    "/api/bond-yields/synthesis",
+    "/api/admin/assembler-json-jour",
+    "/api/admin/categoriser-reponse-chat",
     "/api/pipeline/run",
     "/api/cron/central-bank-migrer-archive",
   ],
