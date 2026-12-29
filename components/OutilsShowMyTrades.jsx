@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import SentimentMyfxbook from "./SentimentMyfxbook.jsx";
 
 // Pages officielles ShowMyTrades affichées telles quelles (rien n'est copié ni scrapé).
 // Le calendrier a sa propre page, alimentée par leur API publique.
 const OUTILS = [
   ["forex-sentiment", "Sentiment"],
+  ["myfxbook", "Sentiment Myfxbook (test)"],
   ["position-size-calculator", "Taille de position"],
   ["pip-calculator", "Pips"],
   ["profit-calculator", "Profit"],
@@ -27,10 +29,14 @@ export default function OutilsShowMyTrades() {
         ))}
         <Link href="/central-bank-calendar">Calendrier économique</Link>
       </div>
-      <p style={{ fontSize: 13 }}>
-        <a href={url} target="_blank" rel="noopener">Ouvrir « {actif[1]} » sur ShowMyTrades</a>
-      </p>
-      <iframe key={url} src={url} title={actif[1]} sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style={{ width: "100%", height: "80vh", border: "1px solid var(--border)" }} />
+      {actif[0] === "myfxbook" ? <SentimentMyfxbook /> : (
+        <>
+          <p style={{ fontSize: 13 }}>
+            <a href={url} target="_blank" rel="noopener">Ouvrir « {actif[1]} » sur ShowMyTrades</a>
+          </p>
+          <iframe key={url} src={url} title={actif[1]} sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style={{ width: "100%", height: "80vh", border: "1px solid var(--border)" }} />
+        </>
+      )}
     </div>
   );
 }
