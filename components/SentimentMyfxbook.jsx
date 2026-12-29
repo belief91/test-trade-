@@ -8,6 +8,10 @@ const cell = { padding: "0.5rem 0.7rem", textAlign: "left", borderTop: "1px soli
 const DEVISES = {
   EUR: ["🇪🇺", "€"], USD: ["🇺🇸", "$"], GBP: ["🇬🇧", "£"], JPY: ["🇯🇵", "¥"], CHF: ["🇨🇭", "Fr"],
   CAD: ["🇨🇦", "C$"], AUD: ["🇦🇺", "A$"], NZD: ["🇳🇿", "NZ$"], XAU: ["🥇", "Au"], XAG: ["🥈", "Ag"],
+  HUF: ["🇭🇺", "Ft"], NOK: ["🇳🇴", "NOK"], PLN: ["🇵🇱", "zł"], SEK: ["🇸🇪", "SEK"], TRY: ["🇹🇷", "₺"], CZK: ["🇨🇿", "Kč"],
+  MXN: ["🇲🇽", "MX$"], SGD: ["🇸🇬", "S$"], THB: ["🇹🇭", "฿"], ZAR: ["🇿🇦", "R"], RUB: ["🇷🇺", "₽"], CNH: ["🇨🇳", "CN¥"],
+  XPT: ["⚪", "Pt"], XPD: ["⚫", "Pd"], BTC: ["🪙", "₿"], ETH: ["🪙", "Ξ"], LTC: ["🪙", "Ł"],
+  ...Object.fromEntries(["XRP", "BCH", "ZEC", "NEO", "QTM", "ADA", "DOT", "UNI", "VET", "ICP", "SOL", "FIL", "AXS", "GRT", "CHZ"].map((c) => [c, ["🪙", c]])),
 };
 
 export function symboles(paire) {
