@@ -5,6 +5,7 @@ import {
   lireArchiveCalendrier,
   enregistrerEvenementsTraites,
 } from "../../../../lib/calendrier-archive-r2";
+import { parserCalendrierFF, seulementLesTrous } from "../../../../lib/calendrier-ff-parser.js";
 import { construireContexteMacroDuJour } from "../../../../lib/macro-consolidator-service";
 import { lireJSONDepuisR2, ecrireJSONDansR2, genererCleDuJour } from "../../../../lib/r2-client";
 
@@ -63,14 +64,21 @@ async function consoliderRecents(evenements) {
   return contexte.evenements.length;
 }
 
-// POST : corps = HTML de la page calendrier enregistrée. Auth : Bearer CRON_SECRET.
+// POST : corps = HTML de la page calendrier enregistrée, ou JSON ForexFactory (comble les trous). Auth : Bearer CRON_SECRET.
 export async function POST(request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
     return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
   }
   try {
-    const { evenements, stats } = parserCalendrierTE(await request.text());
+    const corps = await request.text();
+    const json = corps.trimStart().startsWith("{");
+    const { evenements: lus, stats } = json ? parserCalendrierFF(corps) : parserCalendrierTE(corps);
+    const evenements = json ? seulementLesTrous(await lireArchiveCalendrier(), lus) : lus;
+    stats.dejaCouverts = lus.length - evenements.length;
+    if (json && lus.length > 0 && evenements.length === 0) {
+      return NextResponse.json({ success: false, error: `Rien à ajouter : les ${lus.length} événements tombent sur des jours déjà couverts.`, stats }, { status: 422 });
+    }
     if (evenements.length === 0) {
       return NextResponse.json(
         { success: false, error: "Aucun événement exploitable : enregistrer en « Page Web complète » après affichage du tableau.", stats },
