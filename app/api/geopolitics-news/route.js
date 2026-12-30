@@ -22,6 +22,15 @@ export const fetchCache = "force-no-store";
 export const maxDuration = 60;
 
 export async function GET(request) {
+  // ?lecture=1 : affichage seul (accueil), sans scraping ni écriture.
+  if (new URL(request.url).searchParams.get("lecture") === "1") {
+    try {
+      return NextResponse.json({ success: true, data: (await recupererArticlesDernieres24h()).slice(0, 6) });
+    } catch (error) {
+      console.error("Lecture actualités :", error);
+      return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    }
+  }
   // Ce cron passe toutes les 4 h : il synchronise aussi le calendrier (l'API ne remonte que 6 h).
   const calendrier = synchroniserCalendrier(new Request(new URL("/api/central-bank-calendar", request.url)));
   const reponse = await actualites();

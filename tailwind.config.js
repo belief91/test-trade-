@@ -16,10 +16,10 @@ module.exports = {
         loss: "rgb(var(--c-loss) / <alpha-value>)",
       },
       fontFamily: {
-        display: ["Space Grotesk", "sans-serif"],
+        display: ["Archivo", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
       },
-      borderRadius: { DEFAULT: "8px" },
+      borderRadius: { DEFAULT: "3px" },
     },
   },
   plugins: [],

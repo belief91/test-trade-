@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Parse from "../lib/back4app";
 import Nav from "./Nav";
+import Globe from "./design/Globe";
 
 const PUBLIC_ROUTES = ["/login"];
 
@@ -42,10 +43,13 @@ export default function AuthGate({ children }) {
 
   const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
 
+  if (isPublicRoute) return children;
+
   return (
-    <>
-      {!isPublicRoute && <Nav />}
-      {children}
-    </>
+    <div className="coque">
+      <Globe className="coque__globe" />
+      <Nav />
+      <main className="coque__contenu">{children}</main>
+    </div>
   );
 }

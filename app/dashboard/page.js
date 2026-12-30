@@ -5,6 +5,7 @@ import { TrendingUp, TrendingDown, Minus, Flame, Snowflake } from "lucide-react"
 import { listenToTrades } from "../../lib/trades";
 import { getPeriodRanges, statsForPeriod, groupedWinRate, currentStreak } from "../../lib/stats";
 import PairSetupTable from "../../components/PairSetupTable";
+import AccueilMarche from "../../components/AccueilMarche";
 import PlanSection from "../../components/PlanSection";
 import CalendarSection from "../../components/CalendarSection";
 
@@ -22,7 +23,7 @@ function StatCard({ label, stats, icon: Icon }) {
         {Icon && <Icon size={16} style={{ color: "var(--muted)" }} strokeWidth={1.75} />}
       </div>
       <div style={{ display: "flex", alignItems: "flex-end", gap: 8, marginBottom: 4 }}>
-        <span style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: 36, fontWeight: 700, lineHeight: 1, color: winRate == null ? "var(--muted)" : isGood ? "var(--win)" : "var(--loss)" }}>
+        <span style={{ fontFamily: "Archivo, sans-serif", fontSize: 36, fontWeight: 700, lineHeight: 1, color: winRate == null ? "var(--muted)" : isGood ? "var(--win)" : "var(--loss)" }}>
           {winRate != null ? `${winRate.toFixed(0)}%` : "—"}
         </span>
         <TrendIcon size={18} style={{ color: isGood ? "var(--win)" : isBad ? "var(--loss)" : "var(--muted)", marginBottom: 4 }} />
@@ -56,42 +57,17 @@ export default function DashboardPage() {
   const parSetup = useMemo(() => groupedWinRate(trades, "setup"), [trades]);
   const streak = useMemo(() => currentStreak(trades), [trades]);
 
-  if (loading) return (
-    <div className="dashboard-bg" style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <p style={{ color: "var(--muted)", fontSize: 14 }}>Chargement…</p>
-    </div>
-  );
-
   const StrIcon = streak.type === "Win" ? Flame : Snowflake;
   const strColor = streak.type === "Win" ? "var(--win)" : streak.type === "Loss" ? "var(--loss)" : "var(--muted)";
 
   return (
     <div className="dashboard-bg">
-      {/* Hero band — toujours navy foncé, contraste fort peu importe le thème actif */}
-      <div className="hero-band">
-        <div className="hero-band__glow-a" />
-        <div className="hero-band__glow-b" />
-        <div className="hero-band__grid" />
-        <div className="hero-band__content" style={{ maxWidth: 1100, margin: "0 auto", padding: "44px 20px 40px" }}>
-          <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent-blue-light)", marginBottom: 10 }}>
-            BELIEFX
-          </p>
-          <h1 style={{ fontSize: 36, lineHeight: 1.1, fontFamily: "Space Grotesk, sans-serif", fontWeight: 700, color: "#FFFFFF", margin: 0, maxWidth: 480 }}>
-            Dashboard
-          </h1>
-          <p style={{ color: "rgba(255,255,255,0.55)", fontSize: 14, marginTop: 10, maxWidth: 440 }}>
-            Performance en temps réel — {statsMois.total} trade{statsMois.total !== 1 ? "s" : ""} ce mois-ci.
-          </p>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 20, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 99, padding: "7px 16px" }}>
-            <span style={{ width: 7, height: 7, borderRadius: "50%", background: statsMois.winRate != null && statsMois.winRate >= 50 ? "#22C55E" : "#EF4444" }} />
-            <span style={{ fontSize: 12, color: "#FFFFFF", fontFamily: "JetBrains Mono, monospace" }}>
-              {statsMois.winRate != null ? `${statsMois.winRate.toFixed(0)}% win rate ce mois` : "Pas encore de résultat ce mois-ci"}
-            </span>
-          </div>
-        </div>
-      </div>
+      <AccueilMarche />
 
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "28px 20px 36px", display: "flex", flexDirection: "column", gap: 28 }}>
+      {loading ? <p style={{ padding: 24, color: "var(--muted)" }}>Chargement du journal…</p> : (
+      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "28px 20px 36px", display: "flex", flexDirection: "column", gap: 20 }}>
+
+        <h2 style={{ fontSize: 18 }}>Ma performance de trading</h2>
 
         {/* Stat cards */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
@@ -105,7 +81,7 @@ export default function DashboardPage() {
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <StrIcon size={28} style={{ color: strColor }} strokeWidth={1.5} />
               <div>
-                <p style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: 28, fontWeight: 700, color: strColor, lineHeight: 1 }}>
+                <p style={{ fontFamily: "Archivo, sans-serif", fontSize: 28, fontWeight: 700, color: strColor, lineHeight: 1 }}>
                   {streak.count > 0 ? streak.count : "—"}
                 </p>
                 <p style={{ fontSize: 12, color: "var(--sub)", marginTop: 2 }}>
@@ -126,6 +102,7 @@ export default function DashboardPage() {
         <PlanSection />
         <CalendarSection trades={trades} />
       </div>
+      )}
     </div>
   );
 }

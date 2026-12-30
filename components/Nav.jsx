@@ -1,59 +1,88 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, BookOpen, Target, NotebookPen, Sun, Moon, Image as ImageIcon, Calculator, LogOut, LineChart, Calendar, TrendingUp, Landmark, Sparkles, Globe, Upload, Gauge } from "lucide-react";
+import { LayoutDashboard, BookOpen, Target, NotebookPen, Sun, Moon, Image as ImageIcon, Calculator, LogOut, LineChart, Calendar, TrendingUp, Landmark, Sparkles, Globe, Upload, Gauge, Menu, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { logout } from "../lib/auth";
 
-const LINKS = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/journal", label: "Journal", icon: BookOpen },
-  { href: "/screenshots", label: "Screenshots", icon: ImageIcon },
-  { href: "/calculator", label: "Calculatrice", icon: Calculator },
-  { href: "/goals", label: "Objectifs", icon: Target },
-  { href: "/review", label: "Revue", icon: NotebookPen },
-  { href: "/cot", label: "COT", icon: LineChart },
-  { href: "/courbe-de-taux", label: "Courbe de taux", icon: TrendingUp },
-  { href: "/central-bank-calendar", label: "Calendrier éco", icon: Calendar },
-  { href: "/outils", label: "Outils", icon: Gauge },
-  { href: "/bank-central", label: "Banque Centrale", icon: Landmark },
-  { href: "/actu-geopolitique", label: "Actu Géopolitique", icon: Globe },
-  { href: "/synthese", label: "Synthèse IA", icon: Sparkles },
-  // FIX (15/09) : lien manquant vers la page de la méthode gratuite —
-  // sans lui, /admin/categoriser n'était accessible que par URL directe,
-  // invisible dans le menu.
-  { href: "/admin/categoriser", label: "Méthode gratuite", icon: Upload },
+const GROUPES = [
+  { titre: null, liens: [
+    { href: "/dashboard", label: "Accueil", icon: LayoutDashboard },
+    { href: "/synthese", label: "Synthèse IA", icon: Sparkles },
+  ] },
+  { titre: "Analyse fondamentale", liens: [
+    { href: "/bank-central", label: "Banques centrales", icon: Landmark },
+    { href: "/central-bank-calendar", label: "Calendrier économique", icon: Calendar },
+    { href: "/cot", label: "COT & positionnement", icon: LineChart },
+    { href: "/courbe-de-taux", label: "Courbe des taux", icon: TrendingUp },
+    { href: "/actu-geopolitique", label: "Géopolitique", icon: Globe },
+  ] },
+  { titre: "Trading desk", liens: [
+    { href: "/journal", label: "Journal de trading", icon: BookOpen },
+    { href: "/screenshots", label: "Screenshots", icon: ImageIcon },
+    { href: "/goals", label: "Objectifs", icon: Target },
+    { href: "/review", label: "Revue", icon: NotebookPen },
+    { href: "/calculator", label: "Calculatrice", icon: Calculator },
+    { href: "/outils", label: "Outils", icon: Gauge },
+  ] },
+  { titre: "Administration", liens: [
+    { href: "/admin/categoriser", label: "Méthode gratuite", icon: Upload },
+  ] },
 ];
+
+function Horloge() {
+  const [heure, setHeure] = useState("");
+  useEffect(() => {
+    const maj = () => setHeure(new Date().toLocaleString("fr-FR", { timeZone: "Indian/Antananarivo", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }));
+    maj();
+    const id = setInterval(maj, 15000);
+    return () => clearInterval(id);
+  }, []);
+  return <span className="topbar__heure">{heure && `${heure} · GMT+3`}</span>;
+}
 
 export default function Nav() {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
+  const [ouvert, setOuvert] = useState(false);
+  useEffect(() => setOuvert(false), [pathname]);
+  const page = GROUPES.flatMap((g) => g.liens).find((l) => l.href === pathname);
 
   return (
-    <nav style={{ borderBottom: "1px solid var(--border)", background: "var(--surface)", position: "sticky", top: 0, zIndex: 10, backdropFilter: "blur(6px)" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "10px 16px", display: "flex", alignItems: "center", gap: 8, overflowX: "auto" }}>
-        <span style={{ fontFamily: "Space Grotesk, sans-serif", fontSize: 15, fontWeight: 800, letterSpacing: "0.06em", color: "var(--accent)", marginRight: 10, flexShrink: 0 }}>
-          BELIEFX
-        </span>
+    <>
+      <header className="topbar">
+        <button className="icone topbar__menu" onClick={() => setOuvert(true)} aria-label="Ouvrir le menu"><Menu size={20} /></button>
+        <span className="topbar__titre">{page?.label || "BELIEFX"}</span>
+        <Horloge />
+        <button className="icone" onClick={toggleTheme} aria-label="Changer de thème">{theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}</button>
+        <button className="icone" onClick={() => logout()} aria-label="Se déconnecter" title="Se déconnecter"><LogOut size={17} /></button>
+      </header>
 
-        {LINKS.map(({ href, label, icon: Icon }) => {
-          const active = pathname === href;
-          return (
-            <Link key={href} href={href} className="nav-cage" style={{ background: active ? "var(--accent-blue-light)" : "var(--accent-blue-light-dim)" }}>
-              <Icon size={13} strokeWidth={2.5} style={{ color: active ? "#0A0C10" : "var(--accent-blue-light)" }} />
-              <span style={{ color: active ? "#0A0C10" : "var(--accent-blue-light)" }}>{label}</span>
-            </Link>
-          );
-        })}
-
-        <button onClick={toggleTheme} style={{ marginLeft: "auto", background: "none", border: "none", color: "var(--sub)", cursor: "pointer", padding: 6, flexShrink: 0 }}>
-          {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-        </button>
-        <button onClick={() => logout()} title="Se déconnecter" style={{ background: "none", border: "none", color: "var(--sub)", cursor: "pointer", padding: 6, flexShrink: 0, display: "flex" }}>
-          <LogOut size={16} />
-        </button>
-      </div>
-    </nav>
+      {ouvert && <div className="voile" onClick={() => setOuvert(false)} />}
+      <aside className={`sidebar${ouvert ? " sidebar--ouverte" : ""}`}>
+        <div className="sidebar__marque">
+          <div>
+            <span className="sidebar__logo">BELIEF<b>X</b></span>
+            <span className="sidebar__sous">Forex intelligence</span>
+          </div>
+          <button className="icone topbar__menu" onClick={() => setOuvert(false)} aria-label="Fermer le menu"><X size={18} /></button>
+        </div>
+        <nav>
+          {GROUPES.map((g, i) => (
+            <div key={i}>
+              {g.titre && <p className="sidebar__groupe">{g.titre}</p>}
+              {g.liens.map(({ href, label, icon: Icon }) => (
+                <Link key={href} href={href} className={`sidebar__lien${pathname === href ? " actif" : ""}`} aria-current={pathname === href ? "page" : undefined}>
+                  <Icon size={16} strokeWidth={1.75} />
+                  {label}
+                </Link>
+              ))}
+            </div>
+          ))}
+        </nav>
+      </aside>
+    </>
   );
 }

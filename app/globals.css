@@ -1,83 +1,32 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ─── DESIGN TOKENS ─── */
 :root {
-  --bg:        #0A0C10;
-  --surface:   #111318;
-  --raised:    #181C23;
-  --card:      #1E2330;
-  --border:    #2A2F3D;
-  --border-2:  #353B4D;
-  --ink:       #F0EEE9;
-  --sub:       #9CA3B0;
-  --muted:     #606674;
-  --accent:    #38BDF8;
-  --accent-2:  #0EA5E9;
-  --win:       #22C55E;
-  --win-dim:   #16A34A;
-  --loss:      #EF4444;
-  --loss-dim:  #DC2626;
-  --blue:      #3B82F6;
-  --navy:      #0A0C10;
-
-  /* Bleu clair : ligne de navigation (Dashboard -> Synthèse IA) */
-  --accent-blue-light:      #38BDF8;
-  --accent-blue-light-dim:  rgba(56,165,248,0.14);
-  /* Bleu nuit : boutons "Recharger" / "Chargement..." / "IA Synthèse" */
-  --accent-blue-dark:       #0F2A5C;
-  --accent-blue-dark-dim:   rgba(15,42,92,0.35);
-
-  --shadow-card: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -8px rgba(0,0,0,0.55);
-  --shadow-card-hover: 0 1px 2px rgba(0,0,0,0.5), 0 12px 32px -8px rgba(56,189,248,0.18);
-
-  /* RGB versions pour Tailwind */
-  --c-bg:      10 12 16;
-  --c-surface: 17 19 24;
-  --c-raised:  24 28 35;
-  --c-border:  42 47 61;
-  --c-ink:     240 238 233;
-  --c-muted:   96 102 116;
-  --c-accent:  56 189 248;
-  --c-win:     34 197 94;
-  --c-loss:    239 68 68;
+  --bg:#09090B; --surface:#111114; --raised:#18181B; --card:#141417;
+  --border:#27272B; --border-2:#3A3A40; --ink:#EDEAE3; --text:#EDEAE3; --sub:#A8A49B; --muted:#77736B;
+  --accent:#C9A24B; --accent-2:#B08C3C; --win:#3ECF6A; --win-dim:#2FA855; --loss:#F0555A; --loss-dim:#D9434A;
+  --blue:#C9A24B; --navy:#09090B;
+  --accent-blue-light:#C9A24B; --accent-blue-light-dim:rgba(201,162,75,0.14);
+  --accent-blue-dark:#3A2D10; --accent-blue-dark-dim:rgba(58,45,16,0.45);
+  --shadow-card:none; --shadow-card-hover:none;
+  --verre:rgba(15,15,18,0.90);
+  --c-bg:9 9 11; --c-surface:17 17 20; --c-raised:24 24 27; --c-border:39 39 43; --c-ink:237 234 227;
+  --c-muted:119 115 107; --c-accent:201 162 75; --c-win:62 207 106; --c-loss:240 85 90;
 }
 
 [data-theme="light"] {
-  --bg:        #F4F5F7;
-  --surface:   #FFFFFF;
-  --raised:    #ECEEF2;
-  --card:      #FFFFFF;
-  --border:    #DDE0E8;
-  --border-2:  #C8CBD6;
-  --ink:       #0F1117;
-  --sub:       #4B5060;
-  --muted:     #9CA3AF;
-  --accent:    #0284C7;
-  --accent-2:  #0369A1;
-  --win:       #16A34A;
-  --loss:      #DC2626;
-  --navy:      #0A0C10;
-
-  --accent-blue-light:      #0284C7;
-  --accent-blue-light-dim:  rgba(2,132,199,0.12);
-  --accent-blue-dark:       #0F2A5C;
-  --accent-blue-dark-dim:   rgba(15,42,92,0.25);
-
-  --shadow-card: 0 1px 2px rgba(15,17,23,0.04), 0 8px 20px -6px rgba(15,17,23,0.10);
-  --shadow-card-hover: 0 1px 2px rgba(15,17,23,0.06), 0 12px 28px -6px rgba(2,132,199,0.16);
-
-  --c-bg:      244 245 247;
-  --c-surface: 255 255 255;
-  --c-raised:  236 238 242;
-  --c-border:  221 224 232;
-  --c-ink:     15 17 23;
-  --c-muted:   156 163 175;
-  --c-accent:  2 132 199;
-  --c-win:     22 163 74;
-  --c-loss:    220 38 38;
+  --bg:#F5F2EB; --surface:#FFFDF8; --raised:#EDE8DC; --card:#FFFDF8;
+  --border:#DDD6C6; --border-2:#C4BBA6; --ink:#17150F; --text:#17150F; --sub:#55503F; --muted:#857E6B;
+  --accent:#8A6512; --accent-2:#6F510E; --win:#177A3C; --loss:#B8262C; --blue:#8A6512; --navy:#09090B;
+  --accent-blue-light:#8A6512; --accent-blue-light-dim:rgba(138,101,18,0.12);
+  --accent-blue-dark:#4A3A14; --accent-blue-dark-dim:rgba(74,58,20,0.18);
+  --shadow-card:none; --shadow-card-hover:none;
+  --verre:rgba(255,253,248,0.92);
+  --c-bg:245 242 235; --c-surface:255 253 248; --c-raised:237 232 220; --c-border:221 214 198; --c-ink:23 21 15;
+  --c-muted:133 126 107; --c-accent:138 101 18; --c-win:23 122 60; --c-loss:184 38 44;
 }
 
 /* ─── BASE ─── */
@@ -88,14 +37,15 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: "Inter", system-ui, sans-serif;
-  font-size: 14px;
-  line-height: 1.6;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   transition: background 200ms, color 200ms;
 }
 
-h1,h2,h3,h4 { font-family: "Space Grotesk", sans-serif; font-weight: 600; }
+h1,h2,h3,h4 { font-family: "Archivo", sans-serif; font-weight: 600; }
 
 * {
   scrollbar-width: thin;
@@ -116,7 +66,7 @@ h1,h2,h3,h4 { font-family: "Space Grotesk", sans-serif; font-weight: 600; }
     width: 100%;
     background: var(--raised);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 3px;
     padding: 8px 12px;
     color: var(--ink);
     font-size: 13px;
@@ -126,7 +76,7 @@ h1,h2,h3,h4 { font-family: "Space Grotesk", sans-serif; font-weight: 600; }
   }
   .input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(56,189,248,0.12);
+    box-shadow: 0 0 0 3px rgba(201,162,75,0.16);
   }
   .input::placeholder { color: var(--muted); }
 
@@ -137,7 +87,7 @@ h1,h2,h3,h4 { font-family: "Space Grotesk", sans-serif; font-weight: 600; }
     font-weight: 600;
     font-size: 13px;
     padding: 9px 18px;
-    border-radius: 8px;
+    border-radius: 3px;
     border: none;
     cursor: pointer;
     transition: filter 150ms, transform 80ms;
@@ -155,7 +105,7 @@ h1,h2,h3,h4 { font-family: "Space Grotesk", sans-serif; font-weight: 600; }
     color: var(--sub);
     font-size: 12px;
     padding: 7px 12px;
-    border-radius: 7px;
+    border-radius: 3px;
     border: 1px solid var(--border);
     cursor: pointer;
     transition: border-color 150ms, color 150ms, background 150ms;
@@ -167,9 +117,9 @@ h1,h2,h3,h4 { font-family: "Space Grotesk", sans-serif; font-weight: 600; }
 
   /* Card */
   .card {
-    background: var(--surface);
+    background: var(--verre);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 4px;
     overflow: hidden;
     box-shadow: var(--shadow-card);
   }
@@ -180,7 +130,7 @@ h1,h2,h3,h4 { font-family: "Space Grotesk", sans-serif; font-weight: 600; }
   .badge-win { background: rgba(34,197,94,0.12); color: var(--win); }
   .badge-loss { background: rgba(239,68,68,0.12); color: var(--loss); }
   .badge-neutral { background: rgba(96,102,116,0.15); color: var(--sub); }
-  .badge-accent { background: rgba(56,189,248,0.12); color: var(--accent); }
+  .badge-accent { background: rgba(201,162,75,0.16); color: var(--accent); }
 
   /* Label de section */
   .section-label {
@@ -210,16 +160,16 @@ h1,h2,h3,h4 { font-family: "Space Grotesk", sans-serif; font-weight: 600; }
 
   /* Stat card */
   .stat-card {
-    background: var(--surface);
+    background: var(--verre);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 4px;
     padding: 20px;
     position: relative;
     overflow: hidden;
     box-shadow: var(--shadow-card);
     transition: border-color 200ms, box-shadow 200ms, transform 200ms;
   }
-  .stat-card:hover { border-color: var(--border-2); box-shadow: var(--shadow-card-hover); transform: translateY(-2px); }
+  .stat-card:hover { border-color: var(--border-2); box-shadow: var(--shadow-card-hover); }
   .stat-card::before {
     content: "";
     position: absolute;
@@ -227,69 +177,9 @@ h1,h2,h3,h4 { font-family: "Space Grotesk", sans-serif; font-weight: 600; }
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, var(--accent) 0%, transparent 80%);
+    background: var(--accent);
+    opacity: 0.5;
   }
-}
-
-/* ─── FOND DASHBOARD ─── */
-.dashboard-bg {
-  min-height: 100vh;
-  background: var(--bg);
-}
-
-/* ─── HERO BAND ───
-   Bande toujours en navy profond, quel que soit le thème actif — c'est ce
-   qui crée le contraste fort façon Bitfonix : en thème sombre elle se fond
-   avec richesse (glow renforcé), en thème clair elle tranche nettement avec
-   le corps de page clair, exactement comme un header marketing premium. */
-.hero-band {
-  position: relative;
-  overflow: hidden;
-  background: var(--navy);
-  isolation: isolate;
-}
-.hero-band__glow-a {
-  position: absolute;
-  top: -30%;
-  right: -8%;
-  width: 42%;
-  height: 160%;
-  background: radial-gradient(circle, rgba(56,189,248,0.30) 0%, transparent 68%);
-  filter: blur(10px);
-  pointer-events: none;
-  z-index: 0;
-}
-.hero-band__glow-b {
-  position: absolute;
-  bottom: -40%;
-  left: 5%;
-  width: 30%;
-  height: 120%;
-  background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%);
-  filter: blur(10px);
-  pointer-events: none;
-  z-index: 0;
-}
-.hero-band__grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-  background-size: 34px 34px;
-  mask-image: linear-gradient(180deg, black, transparent 85%);
-  z-index: 0;
-}
-.hero-band__content {
-  position: relative;
-  z-index: 1;
-}
-
-[data-theme="dark"] .dashboard-bg {
-  background:
-    radial-gradient(ellipse 65% 45% at 85% 0%, rgba(56,189,248,0.10) 0%, transparent 62%),
-    radial-gradient(ellipse 55% 35% at 5% 100%, rgba(59,130,246,0.08) 0%, transparent 58%),
-    var(--bg);
 }
 
 /* ─── ANIMATIONS ─── */
@@ -308,7 +198,7 @@ h1,h2,h3,h4 { font-family: "Space Grotesk", sans-serif; font-weight: 600; }
 .screenshot-slot {
   background: var(--raised);
   border: 1px dashed var(--border-2);
-  border-radius: 10px;
+  border-radius: 4px;
   overflow: hidden;
   transition: border-color 150ms;
 }
@@ -331,45 +221,76 @@ h1,h2,h3,h4 { font-family: "Space Grotesk", sans-serif; font-weight: 600; }
   font-size: 12px;
 }
 
-/* ─── CAGES DE NAVIGATION "4D" ───
-   Boîtes bleu clair cliquables, majuscules, gras, avec un relief net (ombre +
-   reflet) qui réagit physiquement au survol (soulèvement) et au clic
-   (enfoncement) — d'où l'effet de profondeur "4D" (3D + réaction au temps).
-   Couvre toute la ligne de nav, de "Dashboard" jusqu'à "Synthèse IA". */
-.nav-cage {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: 8px;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  text-decoration: none;
-  white-space: nowrap;
-  flex-shrink: 0;
-  cursor: pointer;
-  border: 1px solid rgba(56,189,248,0.35);
-  box-shadow:
-    0 2px 0 rgba(56,189,248,0.45),
-    0 4px 10px -2px rgba(56,189,248,0.25),
-    inset 0 1px 0 rgba(255,255,255,0.25);
-  transform: translateY(0);
-  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+
+/* ─── STRUCTURE : menu latéral, barre supérieure, globe de fond ─── */
+.coque { position: relative; min-height: 100vh; padding-left: 244px; }
+.coque__contenu { position: relative; z-index: 1; min-width: 0; }
+.coque__globe { position: fixed; right: -18vmin; bottom: -22vmin; width: 105vmin; height: 105vmin; opacity: 0.34; pointer-events: none; z-index: 0; }
+[data-theme="light"] .coque__globe { opacity: 0.10; }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 244px; z-index: 30; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--border); padding: 16px 0 calc(24px + env(safe-area-inset-bottom)); }
+.sidebar__marque { display: flex; justify-content: space-between; align-items: center; padding: 0 18px 14px; }
+.sidebar__logo { display: block; font-family: "Archivo", sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 0.16em; }
+.sidebar__logo b { color: var(--accent); }
+.sidebar__sous { display: block; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.sidebar__groupe { margin: 18px 18px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.sidebar__lien { display: flex; align-items: center; gap: 11px; padding: 8px 18px; border-left: 3px solid transparent; color: var(--sub); text-decoration: none; }
+.sidebar__lien:hover { color: var(--ink); background: var(--raised); }
+.sidebar__lien.actif { color: var(--ink); border-left-color: var(--accent); background: var(--accent-blue-light-dim); font-weight: 600; }
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; padding: calc(9px + env(safe-area-inset-top)) 20px 9px; background: var(--verre); border-bottom: 1px solid var(--border); }
+.topbar__titre { font-family: "Archivo", sans-serif; font-weight: 600; }
+.topbar__heure { margin-left: auto; font-size: 13px; color: var(--sub); white-space: nowrap; }
+.icone { display: inline-flex; padding: 7px; background: none; border: 0; color: var(--sub); cursor: pointer; }
+.icone:hover { color: var(--accent); }
+.topbar__menu { display: none; }
+.voile { position: fixed; inset: 0; z-index: 25; background: rgba(0,0,0,0.6); }
+
+/* ─── ACCUEIL ─── */
+.accueil { max-width: 1280px; margin: 0 auto; padding: 18px 20px 0; display: flex; flex-direction: column; gap: 14px; }
+.bloc { background: var(--verre); border: 1px solid var(--border); border-radius: 4px; padding: 16px 18px; min-width: 0; }
+.bloc__tete { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.bloc__tete h2 { font-size: 16px; }
+.bloc__tete a, .lien-or { color: var(--accent); font-weight: 600; font-size: 13px; text-decoration: none; white-space: nowrap; }
+.vide { color: var(--muted); }
+.une { display: grid; grid-template-columns: 130px minmax(0,1fr) 190px; gap: 22px; align-items: center; border-color: rgba(201,162,75,0.4); }
+.une__cerveau { width: 130px; height: 130px; }
+.une__globe { width: 190px; height: 190px; }
+.une h1 { font-size: 26px; line-height: 1.2; margin-bottom: 8px; }
+.une h1 span { color: var(--accent); }
+.une__texte { white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px; }
+.devises { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.devise { display: block; border: 1px solid var(--border); border-radius: 3px; padding: 11px 13px; color: inherit; text-decoration: none; }
+.devise:hover { border-color: var(--accent); }
+.devise__code { font-family: "Archivo", sans-serif; font-weight: 600; }
+.devise__banque { float: right; font-size: 12px; color: var(--muted); }
+.devise__biais { margin-top: 6px; font-size: 17px; font-weight: 600; }
+.devise__detail { font-size: 12px; color: var(--sub); }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.ligne { display: grid; grid-template-columns: 92px 40px minmax(0,1fr) auto; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); color: inherit; text-decoration: none; }
+.ligne--news { grid-template-columns: 52px minmax(0,1fr); }
+.ligne__heure { color: var(--accent); font-size: 13px; }
+
+@media (max-width: 1100px) {
+  .devises, .duo { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .une { grid-template-columns: minmax(0,1fr) 150px; }
+  .une__cerveau { display: none; }
+  .une__globe { width: 150px; height: 150px; }
 }
-.nav-cage:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.08);
-  box-shadow:
-    0 4px 0 rgba(56,189,248,0.45),
-    0 8px 16px -4px rgba(56,189,248,0.35),
-    inset 0 1px 0 rgba(255,255,255,0.3);
+@media (max-width: 860px) {
+  .coque { padding-left: 0; }
+  .sidebar { transform: translateX(-100%); visibility: hidden; transition: transform 200ms, visibility 200ms; }
+  .sidebar--ouverte { transform: none; visibility: visible; }
+  .topbar__menu { display: inline-flex; }
+  .topbar { padding-left: 10px; padding-right: 10px; gap: 6px; }
+  .duo, .une { grid-template-columns: minmax(0,1fr); }
+  .une__globe { display: none; }
+  .accueil { padding: 12px 12px 0; }
 }
-.nav-cage:active {
-  transform: translateY(1px);
-  box-shadow:
-    0 1px 0 rgba(56,189,248,0.45),
-    0 2px 6px -2px rgba(56,189,248,0.3),
-    inset 0 1px 0 rgba(255,255,255,0.2);
-}
+@media (max-width: 420px) { .topbar__heure { font-size: 11px; } }
+
+/* ─── Anciens styles écrits dans les pages : alignés sur le nouveau thème ─── */
+[style*="Space Grotesk"] { font-family: "Archivo", sans-serif !important; }
+[style*="56, 189, 248"] { background: rgba(201,162,75,0.08) !important; border-color: rgba(201,162,75,0.25) !important; }
+.bg-\[\#0F2A5C\], .cot-bouton-recharger { background: var(--accent-blue-dark) !important; }
+.hero-band { position: relative; overflow: hidden; background: #09090B; }
+.hero-band__content { position: relative; z-index: 1; color: #EDEAE3; }
+.nav-cage { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 3px; background: #C9A24B; color: #09090B; font-weight: 700; cursor: pointer; }
