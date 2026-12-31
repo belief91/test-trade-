@@ -28,5 +28,22 @@ button, nav { font-weight: 600; }
 .coque__contenu p { color: var(--text-body); }
 .coque__contenu .devise__detail, .coque__contenu .section-label + p { color: var(--text-secondary); }
 
-/* Logo : accepte le fichier sous « logo.jpg » ou sous son nom d'origine. */
-.logo__image { background: url("/logo.jpg") center / cover no-repeat, url("/1000007155.jpg") center / cover no-repeat; }
+/* Logo (public/1798661874468.jpg). */
+.logo__image { background: url("/1798661874468.jpg") center / cover no-repeat; }
+
+/* ─── Fonds : noir la nuit, blanc le jour. L'or ne reste que sur les détails. ─── */
+:root {
+  --bg:#000000; --fond:#000000; --surface:#0B0B0B; --card:#0B0B0B; --verre:#0B0B0B; --raised:#161616;
+  --border:#262626; --border-2:#3D3D3D; --shadow-card:none; --shadow-card-hover:none;
+  --c-bg:0 0 0; --c-surface:11 11 11; --c-raised:22 22 22; --c-border:38 38 38;
+}
+[data-theme="light"] {
+  --bg:#FFFFFF; --fond:#FFFFFF; --surface:#FFFFFF; --card:#FFFFFF; --verre:#FFFFFF; --raised:#F4F4F5;
+  --border:#E4E4E7; --border-2:#CFCFD4; --shadow-card:0 1px 6px rgba(0,0,0,0.06); --shadow-card-hover:0 3px 12px rgba(0,0,0,0.10);
+  --c-bg:255 255 255; --c-surface:255 255 255; --c-raised:244 244 245; --c-border:228 228 231;
+}
+.bloc::before { display: none; }
+.sidebar { --ink:#FFFFFF; --sub:#F2F2F2; --raised:#161616; background: var(--surface); border-right: 1px solid var(--border); }
+[data-theme="light"] .sidebar { --ink:#0A0A0A; --sub:#141414; --accent:#8A6100; --raised:#F4F4F5; }
+.sidebar__lien.actif { background: var(--raised); border-left-color: var(--accent); color: var(--ink); }
+.sidebar__lien.actif svg { color: var(--accent); }
