@@ -27,6 +27,7 @@ export async function GET(request) {
   }
 
   try {
+    console.log("[or-fondamental] démarrage");
     const { historiques, cot, erreurs } = await collecterOrFondamental();
     if (!Object.keys(historiques).length && !cot) {
       console.error("[or-fondamental] aucune source disponible :", JSON.stringify(erreurs));
@@ -52,6 +53,7 @@ export async function GET(request) {
     await ecrireJSONDansR2(CLE_HISTORIQUE, { ...historique, majLe: scrapedAt });
     await ecrireJSONDansR2(cleR2, { scrapedAt, series, cot: cot ? cotDuJour : null, erreurs });
 
+    console.log(`[or-fondamental] R2 écrit : ${cleR2} | séries ${Object.keys(series).length}/${SERIES_FRED.length} | COT ${cot ? cot.date : "absent"} | DFII10 ${series.DFII10?.valeur ?? "absent"}`);
     if (erreurs.length) console.error("[or-fondamental] sources en échec :", JSON.stringify(erreurs));
     return Response.json(
       { success: !erreurs.length, cleR2, series, cot: cot ? cotDuJour : null, erreurs },
