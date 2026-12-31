@@ -84,6 +84,8 @@
     { "path": "/api/central-bank-calendar", "schedule": "0 17 * * *" },
     { "path": "/api/central-bank-calendar", "schedule": "0 19 * * *" },
     { "path": "/api/central-bank-calendar", "schedule": "0 21 * * *" },
-    { "path": "/api/central-bank-calendar", "schedule": "0 23 * * *" }
+    { "path": "/api/central-bank-calendar", "schedule": "0 23 * * *" },
+    { "path": "/api/or-fondamental", "schedule": "30 5 * * *" },
+    { "path": "/api/or-fondamental", "schedule": "30 16 * * *" }
   ]
 }
