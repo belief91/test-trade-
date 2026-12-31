@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Globe from "./design/Globe";
 import Cerveau from "./design/Cerveau";
-import { DEVISE_TO_BANQUE } from "../lib/central-bank-keywords";
+import { listenToScreenshotEntries } from "../lib/screenshotEntries";
 
 // Accueil marché : uniquement des données déjà produites par la plateforme (lecture seule).
 // Source absente ou en erreur : on le dit, on n'affiche jamais de valeur de remplacement.
@@ -23,18 +23,36 @@ function useLecture(url) {
 
 const attente = (chargement, texte) => <p className="vide">{chargement ? "Chargement…" : texte}</p>;
 
-function Devise({ devise, banque }) {
-  const { chargement, json } = useLecture(`/api/bc-state/lecture?banque=${banque}`);
-  const verdict = json?.vue?.verdict;
+const RESULTATS = { WIN: ["WIN", "var(--win)"], SL: ["SL", "var(--loss)"], BE: ["BE", "var(--sub)"] };
+
+function DernieresCaptures() {
+  const [paires, setPaires] = useState(null);
+  useEffect(() => listenToScreenshotEntries((d) => setPaires(d.filter((e) => e.avantUrl || e.apresUrl).slice(0, 3))), []);
+
   return (
-    <Link href="/bank-central" className="devise">
-      <span className="devise__code">{devise}</span>
-      <span className="devise__banque">{banque}</span>
-      <p className={`devise__biais${verdict?.biais ? "" : " vide"}`}>{verdict?.biais || (chargement ? "…" : "Indisponible")}</p>
-      <p className="devise__detail">
-        {verdict ? [verdict.conviction && `Conviction : ${verdict.conviction}`, verdict.cap && `Cap : ${verdict.cap}`].filter(Boolean).join(" · ") : "\u00a0"}
-      </p>
-    </Link>
+    <section className="bloc">
+      <div className="bloc__tete"><h2>Mes derniers screenshots</h2><Link href="/screenshots">Ouvrir Screenshots →</Link></div>
+      {!paires?.length ? attente(!paires, "Aucune capture pour le moment.") : (
+        <div className="captures">
+          {paires.map((e) => (
+            <article className="capture" key={e.id}>
+              <p className="capture__titre">
+                <b>{e.label || "Sans libellé"}</b> <span>{e.date}</span>
+                {RESULTATS[e.resultat] && <em style={{ color: RESULTATS[e.resultat][1] }}>{RESULTATS[e.resultat][0]}</em>}
+              </p>
+              <div className="capture__images">
+                {[["Avant", e.avantUrl], ["Après", e.apresUrl]].map(([nom, url]) => url ? (
+                  <a key={nom} href={url} target="_blank" rel="noopener noreferrer">
+                    <img src={url} alt={`${nom} — ${e.label || e.date}`} loading="lazy" />
+                    <span>{nom}</span>
+                  </a>
+                ) : <div key={nom} className="capture__vide">{nom} : vide</div>)}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -56,7 +74,7 @@ export default function AccueilMarche() {
           <h1>Synthèse finale de <span>BELIEFX</span></h1>
           {synthese.json ? (
             <>
-              <p className="devise__detail">{synthese.json.periode === "hebdomadaire" ? "Résumé hebdomadaire" : "Synthèse quotidienne"} — {synthese.json.dateTexte}</p>
+              <p className="devise__detail">{synthese.json.periode === "hebdomadaire" ? "Résumé hebdomadaire" : "Synthèse quotidienne"} — {synthese.json.date ? new Date(synthese.json.date).toLocaleDateString("fr-FR", { timeZone: "Indian/Antananarivo", weekday: "long", day: "numeric", month: "long", year: "numeric" }) : synthese.json.dateTexte}</p>
               <p className="une__texte">{synthese.json.texte}</p>
               <Link href="/synthese" className="lien-or">Lire la synthèse complète →</Link>
             </>
@@ -65,12 +83,7 @@ export default function AccueilMarche() {
         <Globe className="une__globe" />
       </section>
 
-      <section className="bloc">
-        <div className="bloc__tete"><h2>Les 8 devises — biais des banques centrales</h2><Link href="/bank-central">Voir les analyses →</Link></div>
-        <div className="devises">
-          {Object.entries(DEVISE_TO_BANQUE).map(([devise, banque]) => <Devise key={devise} devise={devise} banque={banque} />)}
-        </div>
-      </section>
+      <DernieresCaptures />
 
       <div className="duo">
         <section className="bloc">

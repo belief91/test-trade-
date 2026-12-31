@@ -5,28 +5,31 @@
 
 /* ─── DESIGN TOKENS ─── */
 :root {
-  --bg:#09090B; --surface:#111114; --raised:#18181B; --card:#141417;
-  --border:#27272B; --border-2:#3A3A40; --ink:#EDEAE3; --text:#EDEAE3; --sub:#A8A49B; --muted:#77736B;
-  --accent:#C9A24B; --accent-2:#B08C3C; --win:#3ECF6A; --win-dim:#2FA855; --loss:#F0555A; --loss-dim:#D9434A;
-  --blue:#C9A24B; --navy:#09090B;
-  --accent-blue-light:#C9A24B; --accent-blue-light-dim:rgba(201,162,75,0.14);
-  --accent-blue-dark:#3A2D10; --accent-blue-dark-dim:rgba(58,45,16,0.45);
-  --shadow-card:none; --shadow-card-hover:none;
-  --verre:rgba(15,15,18,0.90);
-  --c-bg:9 9 11; --c-surface:17 17 20; --c-raised:24 24 27; --c-border:39 39 43; --c-ink:237 234 227;
-  --c-muted:119 115 107; --c-accent:201 162 75; --c-win:62 207 106; --c-loss:240 85 90;
+  --bg:#050505; --surface:#100F0C; --raised:#1A1812; --card:#12110D;
+  --border:#3D3319; --border-2:#6A5622; --ink:#FAF5E6; --text:#FAF5E6; --sub:#DCD3BA; --muted:#AEA388;
+  --accent:#F0C24B; --accent-2:#C99A22; --win:#45DB78; --win-dim:#2FA855; --loss:#FF6166; --loss-dim:#D9434A;
+  --blue:#F0C24B; --navy:#050505;
+  --accent-blue-light:#F0C24B; --accent-blue-light-dim:rgba(240,194,75,0.16);
+  --accent-blue-dark:#4A3808; --accent-blue-dark-dim:rgba(74,56,8,0.45);
+  --shadow-card:0 0 24px rgba(240,194,75,0.06); --shadow-card-hover:0 0 28px rgba(240,194,75,0.14);
+  --verre:rgba(16,15,12,0.94);
+  --fond:radial-gradient(ellipse 90% 60% at 70% 0%, rgba(240,194,75,0.13), transparent 70%), #050505;
+  --or:linear-gradient(135deg,#8A6410,#F0C24B 45%,#FFE9A3 55%,#C99A22);
+  --c-bg:5 5 5; --c-surface:16 15 12; --c-raised:26 24 18; --c-border:61 51 25; --c-ink:250 245 230;
+  --c-muted:174 163 136; --c-accent:240 194 75; --c-win:69 219 120; --c-loss:255 97 102;
 }
 
 [data-theme="light"] {
-  --bg:#F5F2EB; --surface:#FFFDF8; --raised:#EDE8DC; --card:#FFFDF8;
-  --border:#DDD6C6; --border-2:#C4BBA6; --ink:#17150F; --text:#17150F; --sub:#55503F; --muted:#857E6B;
-  --accent:#8A6512; --accent-2:#6F510E; --win:#177A3C; --loss:#B8262C; --blue:#8A6512; --navy:#09090B;
-  --accent-blue-light:#8A6512; --accent-blue-light-dim:rgba(138,101,18,0.12);
-  --accent-blue-dark:#4A3A14; --accent-blue-dark-dim:rgba(74,58,20,0.18);
-  --shadow-card:none; --shadow-card-hover:none;
-  --verre:rgba(255,253,248,0.92);
-  --c-bg:245 242 235; --c-surface:255 253 248; --c-raised:237 232 220; --c-border:221 214 198; --c-ink:23 21 15;
-  --c-muted:133 126 107; --c-accent:138 101 18; --c-win:23 122 60; --c-loss:184 38 44;
+  --bg:#FBF3DC; --surface:#FFFCF2; --raised:#F4E8C4; --card:#FFFCF2;
+  --border:#D8B65A; --border-2:#B8902A; --ink:#100D05; --text:#100D05; --sub:#2E2710; --muted:#574B28;
+  --accent:#8A6100; --accent-2:#6E4D00; --win:#0F6B30; --loss:#A81B22; --blue:#8A6100; --navy:#050505;
+  --accent-blue-light:#8A6100; --accent-blue-light-dim:rgba(184,134,11,0.18);
+  --accent-blue-dark:#5A4208; --accent-blue-dark-dim:rgba(90,66,8,0.18);
+  --shadow-card:0 2px 14px rgba(160,118,10,0.14); --shadow-card-hover:0 4px 18px rgba(160,118,10,0.24);
+  --verre:rgba(255,252,242,0.96);
+  --fond:radial-gradient(ellipse 90% 60% at 70% 0%, rgba(240,194,75,0.38), transparent 70%), #FBF3DC;
+  --c-bg:251 243 220; --c-surface:255 252 242; --c-raised:244 232 196; --c-border:216 182 90; --c-ink:16 13 5;
+  --c-muted:87 75 40; --c-accent:138 97 0; --c-win:15 107 48; --c-loss:168 27 34;
 }
 
 /* ─── BASE ─── */
@@ -35,7 +38,9 @@
 html { scroll-behavior: smooth; }
 
 body {
-  background: var(--bg);
+  background: var(--fond);
+  background-attachment: fixed;
+  min-height: 100vh;
   color: var(--ink);
   font-family: "Source Sans 3", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
@@ -225,8 +230,6 @@ h1,h2,h3,h4 { font-family: "Archivo", sans-serif; font-weight: 600; }
 /* ─── STRUCTURE : menu latéral, barre supérieure, globe de fond ─── */
 .coque { position: relative; min-height: 100vh; padding-left: 244px; }
 .coque__contenu { position: relative; z-index: 1; min-width: 0; }
-.coque__globe { position: fixed; right: -18vmin; bottom: -22vmin; width: 105vmin; height: 105vmin; opacity: 0.34; pointer-events: none; z-index: 0; }
-[data-theme="light"] .coque__globe { opacity: 0.10; }
 .sidebar { position: fixed; inset: 0 auto 0 0; width: 244px; z-index: 30; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--border); padding: 16px 0 calc(24px + env(safe-area-inset-bottom)); }
 .sidebar__marque { display: flex; justify-content: space-between; align-items: center; padding: 0 18px 14px; }
 .sidebar__logo { display: block; font-family: "Archivo", sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 0.16em; }
@@ -286,6 +289,46 @@ h1,h2,h3,h4 { font-family: "Archivo", sans-serif; font-weight: 600; }
   .accueil { padding: 12px 12px 0; }
 }
 @media (max-width: 420px) { .topbar__heure { font-size: 11px; } }
+
+/* ─── Or : filets, titres, menu toujours noir (comme le logo) ─── */
+.bloc, .card { border-color: var(--border); box-shadow: var(--shadow-card); }
+.bloc { position: relative; overflow: hidden; }
+.bloc::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--or); }
+.une h1 span { background: linear-gradient(90deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.topbar { border-bottom: 2px solid var(--border-2); }
+.sidebar { --ink:#FFFDF4; --sub:#F6EFD9; --accent:#F5C955; --raised:#211C0E; background: #050505; color: var(--ink); border-right: 2px solid #B8902A; }
+.sidebar__lien { color: var(--sub); font-weight: 600; font-size: 15.5px; }
+.sidebar__lien svg { color: var(--accent); }
+.sidebar__lien.actif { background: var(--or); border-left-color: #FFE9A3; color: #100C00; }
+.sidebar__lien.actif svg { color: #100C00; }
+.sidebar__groupe { color: var(--accent); font-weight: 700; }
+.sidebar__marque { padding: 0 10px 8px; gap: 6px; }
+.logo { position: relative; flex: 1; aspect-ratio: 1248 / 832; display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink); }
+.logo__image { position: absolute; inset: 0; border-radius: 4px; background: url("/logo.jpg") center / cover no-repeat; }
+.une { border-color: var(--border-2); }
+.une__globe { filter: drop-shadow(0 0 16px rgba(255,200,60,0.65)); }
+
+/* ─── Cerveau ─── */
+.cerveau { overflow: visible; }
+.cerveau__masse { fill: var(--accent); fill-opacity: 0.14; }
+.cerveau__trait { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; }
+.cerveau__influx path { fill: none; stroke: #FFF1B5; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 7 93; filter: drop-shadow(0 0 4px #F0B422); animation: influx 3.6s linear infinite; }
+[data-theme="light"] .cerveau__influx path { stroke: #E89A00; }
+@keyframes influx { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .cerveau__influx { display: none; } }
+
+/* ─── Derniers screenshots ─── */
+.captures { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.capture { border: 1px solid var(--border); border-radius: 4px; padding: 10px; min-width: 0; }
+.capture__titre { display: flex; gap: 8px; align-items: baseline; font-size: 13px; margin-bottom: 8px; }
+.capture__titre span { color: var(--muted); }
+.capture__titre em { margin-left: auto; font-style: normal; font-weight: 700; }
+.capture__images { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.capture__images a { position: relative; display: block; }
+.capture__images img { display: block; width: 100%; height: 130px; object-fit: cover; border-radius: 3px; border: 1px solid var(--border); }
+.capture__images a span { position: absolute; left: 4px; bottom: 4px; font-size: 11px; padding: 0 6px; border-radius: 2px; background: rgba(0,0,0,0.75); color: #fff; }
+.capture__vide { display: flex; align-items: center; justify-content: center; height: 130px; border: 1px dashed var(--border); border-radius: 3px; font-size: 12px; color: var(--muted); }
+@media (max-width: 1100px) { .captures { grid-template-columns: minmax(0,1fr); } }
 
 /* ─── Anciens styles écrits dans les pages : alignés sur le nouveau thème ─── */
 [style*="Space Grotesk"] { font-family: "Archivo", sans-serif !important; }

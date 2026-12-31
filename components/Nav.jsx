@@ -63,10 +63,11 @@ export default function Nav() {
       {ouvert && <div className="voile" onClick={() => setOuvert(false)} />}
       <aside className={`sidebar${ouvert ? " sidebar--ouverte" : ""}`}>
         <div className="sidebar__marque">
-          <div>
+          <Link href="/dashboard" className="logo" aria-label="BELIEFX, accueil">
             <span className="sidebar__logo">BELIEF<b>X</b></span>
-            <span className="sidebar__sous">Forex intelligence</span>
-          </div>
+            {/* public/logo.jpg recouvre le nom écrit dès qu'il est présent */}
+            <span className="logo__image" />
+          </Link>
           <button className="icone topbar__menu" onClick={() => setOuvert(false)} aria-label="Fermer le menu"><X size={18} /></button>
         </div>
         <nav>

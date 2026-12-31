@@ -18,6 +18,7 @@ export async function GET() {
       success: true,
       periode: synthese.get("periode"),
       dateTexte: synthese.get("dateTexte"),
+      date: synthese.get("date"),
       texte: synthese.get("texte"),
     });
   } catch (error) {

@@ -19,7 +19,7 @@ function dessiner(ctx, taille, t) {
   ctx.clearRect(0, 0, taille, taille);
 
   const ocean = ctx.createRadialGradient(c - r * 0.35, c - r * 0.4, r * 0.05, c, c, r);
-  ocean.addColorStop(0, "#4a3811");
+  ocean.addColorStop(0, "#2a2410");
   ocean.addColorStop(1, "#080602");
   ctx.fillStyle = ocean;
   ctx.beginPath();
@@ -44,15 +44,19 @@ function dessiner(ctx, taille, t) {
     for (let i = 2; i < points.length; i += 2) ctx.lineTo(points[i], points[i + 1]);
     ctx.closePath();
   }
-  ctx.fillStyle = "#d6a640";
-  ctx.strokeStyle = "#ffe29a";
-  ctx.lineWidth = 0.6;
+  const terre = ctx.createRadialGradient(c - r * 0.3, c - r * 0.35, r * 0.1, c, c, r);
+  terre.addColorStop(0, "#fff6c8");
+  terre.addColorStop(0.55, "#ffd45a");
+  terre.addColorStop(1, "#e8a81c");
+  ctx.fillStyle = terre;
+  ctx.strokeStyle = "#fff4c2";
+  ctx.lineWidth = 0.9;
   ctx.fill();
   ctx.stroke();
 
   const ombre = ctx.createRadialGradient(c - r * 0.35, c - r * 0.4, r * 0.3, c, c, r);
   ombre.addColorStop(0, "rgba(0,0,0,0)");
-  ombre.addColorStop(1, "rgba(0,0,0,0.78)");
+  ombre.addColorStop(1, "rgba(0,0,0,0.42)");
   ctx.fillStyle = ombre;
   ctx.beginPath();
   ctx.arc(c, c, r, 0, Math.PI * 2);
