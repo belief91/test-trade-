@@ -9,6 +9,7 @@ export const config = {
     "/api/central-bank-calendar/import",
     "/api/pipeline/run",
     "/api/cron/central-bank-migrer-archive",
+    "/api/or-fondamental/donnees",
   ],
 };
 

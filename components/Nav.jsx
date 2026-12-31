@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, BookOpen, Target, NotebookPen, Sun, Moon, Image as ImageIcon, Calculator, LogOut, LineChart, Calendar, TrendingUp, Landmark, Sparkles, Globe, Upload, Gauge, Menu, X } from "lucide-react";
+import { LayoutDashboard, BookOpen, Target, NotebookPen, Sun, Moon, Image as ImageIcon, Calculator, LogOut, LineChart, Calendar, TrendingUp, Landmark, Sparkles, Globe, Upload, Gauge, Menu, X, Coins } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { logout } from "../lib/auth";
 
@@ -17,6 +17,7 @@ const GROUPES = [
     { href: "/central-bank-calendar", label: "Calendrier économique", icon: Calendar },
     { href: "/cot", label: "COT & positionnement", icon: LineChart },
     { href: "/courbe-de-taux", label: "Courbe des taux", icon: TrendingUp },
+    { href: "/or", label: "Or (XAU)", icon: Coins },
     { href: "/actu-geopolitique", label: "Géopolitique", icon: Globe },
   ] },
   { titre: "Trading desk", liens: [
