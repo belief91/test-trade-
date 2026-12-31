@@ -27,3 +27,6 @@ button, nav { font-weight: 600; }
 .coque__contenu h1, .coque__contenu h2, .coque__contenu h3 { color: var(--text-primary) !important; }
 .coque__contenu p { color: var(--text-body); }
 .coque__contenu .devise__detail, .coque__contenu .section-label + p { color: var(--text-secondary); }
+
+/* Logo : accepte le fichier sous « logo.jpg » ou sous son nom d'origine. */
+.logo__image { background: url("/logo.jpg") center / cover no-repeat, url("/1000007155.jpg") center / cover no-repeat; }
