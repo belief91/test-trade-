@@ -8,9 +8,10 @@ export const maxDuration = 30;
 
 export async function GET() {
   try {
-    const { dateStr, promptComplet } = await assemblerDocumentDuJour();
+    const document = await assemblerDocumentDuJour();
+    const { dateStr } = document;
 
-    return new NextResponse(JSON.stringify({ dateStr, promptComplet }, null, 2), {
+    return new NextResponse(JSON.stringify(document, null, 2), {
       status: 200,
       headers: {
         "Content-Type": "application/json",

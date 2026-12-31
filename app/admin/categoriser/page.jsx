@@ -6,10 +6,12 @@ export default function PageCategoriser() {
   // --- Téléchargement ---
   const [telechargementEnCours, setTelechargementEnCours] = useState(false);
   const [erreurTelechargement, setErreurTelechargement] = useState(null);
+  const [sources, setSources] = useState(null);
 
   async function telecharger() {
     setTelechargementEnCours(true);
     setErreurTelechargement(null);
+    setSources(null);
 
     try {
       const res = await fetch("/api/admin/assembler-json-jour");
@@ -21,6 +23,7 @@ export default function PageCategoriser() {
       }
 
       const blob = await res.blob();
+      setSources(JSON.parse(await blob.text()).sources || null);
       const nomFichier =
         res.headers.get("Content-Disposition")?.match(/filename="(.+)"/)?.[1] ||
         "beliefx-assemblage.json";
@@ -81,7 +84,8 @@ export default function PageCategoriser() {
         <h2 className="text-lg font-semibold">1. Télécharger le document du jour</h2>
         <p className="text-sm text-gray-500">
           Génère et télécharge le fichier .json contenant les 5 prompts remplis
-          avec les données du jour + le prompt de fusion.
+          avec les données disponibles (géopolitique, COT, taux, états des 8
+          banques centrales, calendrier) + le prompt de fusion.
         </p>
         <button
           onClick={telecharger}
@@ -92,6 +96,27 @@ export default function PageCategoriser() {
         </button>
         {erreurTelechargement && (
           <div className="p-3 rounded bg-red-50 text-red-700 text-sm">{erreurTelechargement}</div>
+        )}
+        {sources && (
+          <ul className="text-sm space-y-1">
+            {[
+              ["Géopolitique", sources.geopolitique],
+              ["COT", sources.cot],
+              ["Taux obligataires", sources.tauxObligataires],
+            ].map(([nom, s]) => (
+              <li key={nom}>
+                {nom} : {s.statut}{s.date ? ` (${s.date})` : ""}
+              </li>
+            ))}
+            {[
+              ["Banques centrales", sources.banquesCentrales],
+              ["Macro", sources.macro],
+            ].map(([nom, parDevise]) => (
+              <li key={nom}>
+                {nom} : {Object.entries(parDevise).sort().map(([d, s]) => `${d} ${s.statut}`).join(" · ")}
+              </li>
+            ))}
+          </ul>
         )}
       </div>
 
