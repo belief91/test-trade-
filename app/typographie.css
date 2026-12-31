@@ -1,0 +1,29 @@
+/* Modèle de texte fourni (Inter). La police est chargée dans app/layout.js. */
+:root {
+  --font-main: 'Inter', sans-serif;
+  --text-primary: var(--ink);
+  --text-secondary: var(--sub);
+  --text-body: var(--sub);
+}
+/* Les couleurs du modèle sont faites pour un fond clair : mode jour uniquement. */
+[data-theme="light"] {
+  --text-primary: #192D68;
+  --text-secondary: #687078;
+  --text-body: #666666;
+}
+
+body, .input, .sidebar__logo, .topbar__titre, [style*="Archivo"], [style*="Space Grotesk"] {
+  font-family: var(--font-main) !important;
+}
+body { font-weight: 400; }
+
+h1, h2, h3 { font-family: var(--font-main) !important; }
+h1 { font-size: 36px !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: -0.7px; }
+h2 { font-size: 25px !important; font-weight: 600 !important; line-height: 1.35 !important; }
+h3 { font-size: 20px !important; font-weight: 600 !important; }
+p { font-size: 16px; font-weight: 400; line-height: 1.65; }
+button, nav { font-weight: 600; }
+
+.coque__contenu h1, .coque__contenu h2, .coque__contenu h3 { color: var(--text-primary) !important; }
+.coque__contenu p { color: var(--text-body); }
+.coque__contenu .devise__detail, .coque__contenu .section-label + p { color: var(--text-secondary); }
