@@ -2,6 +2,7 @@
 //   raw/{date}/or-fondamental.json        (instantané du jour, GMT+3)
 //   database/or-fondamental/historique.json (séries cumulées)
 import { collecterOrFondamental, resumerSerie, fusionner, resumerCOT, TOUTES_SERIES } from "../../../lib/or-fondamental-service.js";
+import { noterBiais } from "../../../lib/or-journal.js";
 import { collecterBanquesCentrales, resumerBanquesCentrales } from "../../../lib/or-banques-centrales.js";
 import { lireJSONDepuisR2, ecrireJSONDansR2, genererCleDuJour } from "../../../lib/r2-client";
 
@@ -71,6 +72,11 @@ export async function GET(request) {
     await ecrireJSONDansR2(cleR2, { scrapedAt, series, cot: cotDuJour, banquesCentrales, erreurs });
 
     console.log(`[or-fondamental] R2 écrit : ${cleR2} | séries ${Object.keys(series).length}/${TOUTES_SERIES.length} | COT ${cotDuJour ? cotDuJour.date + (cotDuJour.reprise ? " (repris)" : "") : "absent"} | DFII10 ${series.DFII10?.valeur ?? "absent"} | DXY ${series.DXY_CALC?.valeur ?? "absent"} | banques centrales ${banquesCentrales.length} pays${fmi.erreur ? " (FMI en échec)" : ""}`);
+    try {
+      console.log(`[or-fondamental] biais journalisé : ${await noterBiais()}`);
+    } catch (e) {
+      console.error("[or-fondamental] journal du biais :", e.message);
+    }
     if (erreurs.length) console.error("[or-fondamental] sources en échec :", JSON.stringify(erreurs));
     return Response.json(
       { success: !erreurs.length, cleR2, series, cot: cotDuJour, banquesCentrales, erreurs },

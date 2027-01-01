@@ -82,7 +82,23 @@ function Biais() {
               ))}
             </tbody>
           </table>
-          <p style={{ fontSize: 12, color: "var(--loss)" }}>Test 2020-2026 : 55,8 % de réussite à 4 semaines, contre 58,4 % pour « toujours haussier ». Aucun avantage démontré.</p>
+          <p style={{ fontSize: 12, color: "var(--loss)" }}>Test 2020-2026 : pas meilleur qu’un « toujours haussier ». Contexte seulement.</p>
+          {data.journal?.length > 0 && (
+            <>
+              <h3 style={{ fontSize: 13 }}>Suivi des biais publiés (résultat après 4 semaines environ)</h3>
+              <table style={{ width: "100%", fontSize: 13, borderCollapse: "collapse" }}>
+                <tbody>
+                  {data.journal.map((l) => (
+                    <tr key={l.date} style={{ borderTop: "1px solid var(--border)" }}>
+                      <td style={{ padding: "4px 8px 4px 0" }}>{l.date}</td>
+                      <td>{l.biais}</td>
+                      <td>{l.resultat}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
         </>
       )}
     </section>
