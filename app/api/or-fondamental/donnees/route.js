@@ -2,6 +2,7 @@
 // Protégée par middleware.js (session connectée) : les spreads ICE BofA
 // sont réservés à un usage interne.
 import { TOUTES_SERIES, resumerSerie, resumerCOT } from "../../../../lib/or-fondamental-service.js";
+import { resumerBanquesCentrales } from "../../../../lib/or-banques-centrales.js";
 import { lireJSONDepuisR2 } from "../../../../lib/r2-client";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +23,7 @@ export async function GET() {
       const { historique, ...resume } = resumerCOT(h.cot);
       cot = { ...resume, points: historique.map((l) => [l.date, l.managedMoney.net]) };
     }
-    return Response.json({ majLe: h.majLe, erreurs: h.erreurs || [], series, cot });
+    return Response.json({ majLe: h.majLe, erreurs: h.erreurs || [], series, cot, banquesCentrales: resumerBanquesCentrales(h.banquesCentrales) });
   } catch (err) {
     console.error("[or-fondamental/donnees] erreur :", err);
     return Response.json({ error: "Données or indisponibles" }, { status: 500 });

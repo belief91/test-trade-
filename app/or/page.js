@@ -61,6 +61,30 @@ function Tableau({ titre, series }) {
   );
 }
 
+function BanquesCentrales({ lignes }) {
+  if (!lignes?.length) return null;
+  return (
+    <section className="bloc" style={{ overflowX: "auto" }}>
+      <div className="bloc__tete"><h2>Or des banques centrales (tonnes)</h2></div>
+      <table style={{ width: "100%", fontSize: 13, borderCollapse: "collapse" }}>
+        <thead>
+          <tr>{["Pays", "Stock", "Δ 1 mois", "Δ 3 mois", "Δ 12 mois", "Mois"].map((c) => <th key={c} style={{ textAlign: "left", padding: "4px 8px 4px 0", color: "var(--muted)" }}>{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {lignes.map((l) => (
+            <tr key={l.code} style={{ borderTop: "1px solid var(--border)" }}>
+              <td style={{ padding: "6px 8px 6px 0" }}>{l.pays}</td>
+              {[nombre(l.tonnes, 1), signe(l.variation1m, 1), signe(l.variation3m, 1), signe(l.variation12m, 1)].map((c, i) => <td key={i} className="tabular" style={{ padding: "6px 8px 6px 0" }}>{c}</td>)}
+              <td style={{ whiteSpace: "nowrap", color: l.perime ? "var(--loss)" : "var(--muted)" }}>{l.mois}{l.perime ? " (périmé)" : ""}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p style={{ fontSize: 12, color: "var(--muted)" }}>Source : FMI, International Liquidity. Tonnes calculées à partir des onces publiées.</p>
+    </section>
+  );
+}
+
 export default function PageOr() {
   const [data, setData] = useState(null);
   const [erreur, setErreur] = useState("");
@@ -112,6 +136,8 @@ export default function PageOr() {
           </dl>
         </section>
       )}
+
+      <BanquesCentrales lignes={data.banquesCentrales} />
 
       {GROUPES.map(([g, titre]) => <Tableau key={g} titre={titre} series={data.series.filter((s) => s.groupe === g)} />)}
 

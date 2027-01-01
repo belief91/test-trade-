@@ -2,6 +2,7 @@
 //   raw/{date}/or-fondamental.json        (instantané du jour, GMT+3)
 //   database/or-fondamental/historique.json (séries cumulées)
 import { collecterOrFondamental, resumerSerie, fusionner, resumerCOT, TOUTES_SERIES } from "../../../lib/or-fondamental-service.js";
+import { collecterBanquesCentrales, resumerBanquesCentrales } from "../../../lib/or-banques-centrales.js";
 import { lireJSONDepuisR2, ecrireJSONDansR2, genererCleDuJour } from "../../../lib/r2-client";
 
 export const dynamic = "force-dynamic";
@@ -28,8 +29,12 @@ export async function GET(request) {
 
   try {
     console.log("[or-fondamental] démarrage");
-    const { historiques, cot, erreurs } = await collecterOrFondamental();
-    if (!Object.keys(historiques).length && !cot) {
+    const [{ historiques, cot, erreurs }, fmi] = await Promise.all([
+      collecterOrFondamental(),
+      collecterBanquesCentrales().then((data) => ({ data })).catch((e) => ({ erreur: e.message })),
+    ]);
+    if (fmi.erreur) erreurs.push({ source: "FMI (banques centrales)", message: fmi.erreur });
+    if (!Object.keys(historiques).length && !cot && !fmi.data) {
       console.error("[or-fondamental] aucune source disponible :", JSON.stringify(erreurs));
       return Response.json({ success: false, erreurs }, { status: 502 });
     }
@@ -54,14 +59,21 @@ export async function GET(request) {
       cotDuJour = cot ? resume : { ...resume, reprise: true };
     }
 
+    // Fusion par pays : un pays absent aujourd'hui garde son historique.
+    historique.banquesCentrales ||= {};
+    for (const [code, obs] of Object.entries(fmi.data || {})) {
+      historique.banquesCentrales[code] = fusionner(historique.banquesCentrales[code], obs);
+    }
+    const banquesCentrales = resumerBanquesCentrales(historique.banquesCentrales);
+
     const cleR2 = genererCleDuJour("or-fondamental");
     await ecrireJSONDansR2(CLE_HISTORIQUE, { ...historique, majLe: scrapedAt, erreurs });
-    await ecrireJSONDansR2(cleR2, { scrapedAt, series, cot: cotDuJour, erreurs });
+    await ecrireJSONDansR2(cleR2, { scrapedAt, series, cot: cotDuJour, banquesCentrales, erreurs });
 
-    console.log(`[or-fondamental] R2 écrit : ${cleR2} | séries ${Object.keys(series).length}/${TOUTES_SERIES.length} | COT ${cotDuJour ? cotDuJour.date + (cotDuJour.reprise ? " (repris)" : "") : "absent"} | DFII10 ${series.DFII10?.valeur ?? "absent"} | DXY ${series.DXY_CALC?.valeur ?? "absent"}`);
+    console.log(`[or-fondamental] R2 écrit : ${cleR2} | séries ${Object.keys(series).length}/${TOUTES_SERIES.length} | COT ${cotDuJour ? cotDuJour.date + (cotDuJour.reprise ? " (repris)" : "") : "absent"} | DFII10 ${series.DFII10?.valeur ?? "absent"} | DXY ${series.DXY_CALC?.valeur ?? "absent"} | banques centrales ${banquesCentrales.length} pays${fmi.erreur ? " (FMI en échec)" : ""}`);
     if (erreurs.length) console.error("[or-fondamental] sources en échec :", JSON.stringify(erreurs));
     return Response.json(
-      { success: !erreurs.length, cleR2, series, cot: cotDuJour, erreurs },
+      { success: !erreurs.length, cleR2, series, cot: cotDuJour, banquesCentrales, erreurs },
       { status: erreurs.length ? 207 : 200 }
     );
   } catch (err) {
