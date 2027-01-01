@@ -1,7 +1,7 @@
 // GET /api/or-fondamental : collecte FRED + COT or, puis écrit sur R2
 //   raw/{date}/or-fondamental.json        (instantané du jour, GMT+3)
 //   database/or-fondamental/historique.json (séries cumulées)
-import { collecterOrFondamental, resumerSerie, fusionner, TOUTES_SERIES } from "../../../lib/or-fondamental-service.js";
+import { collecterOrFondamental, resumerSerie, fusionner, resumerCOT, TOUTES_SERIES } from "../../../lib/or-fondamental-service.js";
 import { lireJSONDepuisR2, ecrireJSONDansR2, genererCleDuJour } from "../../../lib/r2-client";
 
 export const dynamic = "force-dynamic";
@@ -46,17 +46,22 @@ export async function GET(request) {
     }
 
     const scrapedAt = new Date().toISOString();
-    const { historique: histoCot, ...cotDuJour } = cot || {};
-    if (histoCot) historique.cot = histoCot;
+    if (cot) historique.cot = cot.historique;
+    // CFTC en échec : on reprend le dernier COT connu, signalé comme tel.
+    let cotDuJour = null;
+    if (historique.cot?.length) {
+      const { historique: _, ...resume } = resumerCOT(historique.cot);
+      cotDuJour = cot ? resume : { ...resume, reprise: true };
+    }
 
     const cleR2 = genererCleDuJour("or-fondamental");
     await ecrireJSONDansR2(CLE_HISTORIQUE, { ...historique, majLe: scrapedAt, erreurs });
-    await ecrireJSONDansR2(cleR2, { scrapedAt, series, cot: cot ? cotDuJour : null, erreurs });
+    await ecrireJSONDansR2(cleR2, { scrapedAt, series, cot: cotDuJour, erreurs });
 
-    console.log(`[or-fondamental] R2 écrit : ${cleR2} | séries ${Object.keys(series).length}/${TOUTES_SERIES.length} | COT ${cot ? cot.date : "absent"} | DFII10 ${series.DFII10?.valeur ?? "absent"} | DXY ${series.DXY_CALC?.valeur ?? "absent"}`);
+    console.log(`[or-fondamental] R2 écrit : ${cleR2} | séries ${Object.keys(series).length}/${TOUTES_SERIES.length} | COT ${cotDuJour ? cotDuJour.date + (cotDuJour.reprise ? " (repris)" : "") : "absent"} | DFII10 ${series.DFII10?.valeur ?? "absent"} | DXY ${series.DXY_CALC?.valeur ?? "absent"}`);
     if (erreurs.length) console.error("[or-fondamental] sources en échec :", JSON.stringify(erreurs));
     return Response.json(
-      { success: !erreurs.length, cleR2, series, cot: cot ? cotDuJour : null, erreurs },
+      { success: !erreurs.length, cleR2, series, cot: cotDuJour, erreurs },
       { status: erreurs.length ? 207 : 200 }
     );
   } catch (err) {
