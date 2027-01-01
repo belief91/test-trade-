@@ -46,9 +46,53 @@ function PibMondial() {
   );
 }
 
+function Biais() {
+  const [data, setData] = useState(null);
+  const [erreur, setErreur] = useState("");
+  const [copie, setCopie] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/or-fondamental/biais", { cache: "no-store" })
+      .then(async (r) => {
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+        setData(j);
+      })
+      .catch((e) => setErreur(e.message));
+  }, []);
+
+  const effet = { 1: "Soutien", 0: "Neutre", [-1]: "Pression" };
+  return (
+    <section className="bloc" style={{ overflowX: "auto" }}>
+      <div className="bloc__tete">
+        <h2>Biais fondamental de l’or : {data ? data.biais : "…"}{data && data.score !== null ? ` (${nombre(data.score)})` : ""}</h2>
+        {data && <button onClick={() => navigator.clipboard.writeText(data.prompt).then(() => setCopie(true))}>{copie ? "Copié" : "Copier le prompt"}</button>}
+      </div>
+      {erreur && <p style={{ color: "var(--loss)", fontSize: 13 }}>{erreur}</p>}
+      {data && (
+        <>
+          <table style={{ width: "100%", fontSize: 13, borderCollapse: "collapse" }}>
+            <tbody>
+              {data.facteurs.map((f) => (
+                <tr key={f.id} style={{ borderTop: "1px solid var(--border)" }}>
+                  <td style={{ padding: "6px 8px 6px 0" }}>{f.libelle}</td>
+                  <td className="tabular">{nombre(f.variation)}</td>
+                  <td>{f.score === null ? "Non disponible" : effet[f.score]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p style={{ fontSize: 12, color: "var(--loss)" }}>Test 2020-2026 : 55,8 % de réussite à 4 semaines, contre 58,4 % pour « toujours haussier ». Aucun avantage démontré.</p>
+        </>
+      )}
+    </section>
+  );
+}
+
 export default function LayoutOr({ children }) {
   return (
     <>
+      <div style={{ padding: "24px 24px 0" }}><Biais /></div>
       {children}
       <div style={{ padding: "0 24px 24px" }}><PibMondial /></div>
     </>

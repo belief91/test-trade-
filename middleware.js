@@ -10,6 +10,7 @@ export const config = {
     "/api/pipeline/run",
     "/api/cron/central-bank-migrer-archive",
     "/api/or-fondamental/donnees",
+    "/api/or-fondamental/biais",
   ],
 };
 
