@@ -9,7 +9,7 @@ export const maxDuration = 60;
 export async function GET() {
   try {
     const r = await biaisDuJour();
-    const { donnees, banques, actus, pib, series, ...resume } = r;
+    const { donnees, banques, actus, pib, series, macro, publications, ...resume } = r;
     const journal = evaluerJournal(await lireJournal(), donnees.prix).slice(-15).reverse();
     return Response.json({ ...resume, journal, prompt: construirePromptOr(r) });
   } catch (err) {

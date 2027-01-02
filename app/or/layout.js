@@ -105,10 +105,78 @@ function Biais() {
   );
 }
 
+function Macro() {
+  const [data, setData] = useState(null);
+  const [erreur, setErreur] = useState("");
+
+  useEffect(() => {
+    fetch("/api/or-fondamental/macro")
+      .then(async (r) => {
+        const j = await r.json();
+        if (!r.ok) throw new Error("Données macro indisponibles");
+        setData(j);
+      })
+      .catch((e) => setErreur(e.message));
+  }, []);
+
+  const table = { width: "100%", fontSize: 13, borderCollapse: "collapse" };
+  const cellule = { padding: "6px 8px 6px 0" };
+  const entete = (colonnes) => (
+    <thead><tr>{colonnes.map((c) => <th key={c} style={{ textAlign: "left", padding: "4px 8px 4px 0", color: "var(--muted)" }}>{c}</th>)}</tr></thead>
+  );
+
+  return (
+    <section className="bloc" style={{ overflowX: "auto" }}>
+      <div className="bloc__tete"><h2>Macro américaine (contexte)</h2></div>
+      {erreur && <p style={{ color: "var(--loss)", fontSize: 13 }}>{erreur}</p>}
+      {!data && !erreur && <p style={{ color: "var(--muted)", fontSize: 13 }}>Chargement…</p>}
+      {data && (
+        <>
+          <table style={table}>
+            {entete(["Indice", "Dernier", "Précédent", "Sur 1 an %", "Date"])}
+            <tbody>
+              {data.macro.map((m) => (
+                <tr key={m.id} style={{ borderTop: "1px solid var(--border)" }}>
+                  <td style={cellule}>{m.libelle}</td>
+                  <td className="tabular">{nombre(m.valeur)}</td>
+                  <td className="tabular">{nombre(m.precedent)}</td>
+                  <td className="tabular">{nombre(m.surUnAn)}</td>
+                  <td style={{ whiteSpace: "nowrap", color: m.perime ? "var(--loss)" : "var(--muted)" }}>{m.date}{m.perime ? " (périmé)" : ""}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {data.publications.length > 0 && (
+            <>
+              <h3 style={{ fontSize: 13 }}>Publié face au prévu (USD, 45 jours)</h3>
+              <table style={table}>
+                {entete(["Date", "Événement", "Publié", "Prévu", "Précédent"])}
+                <tbody>
+                  {data.publications.map((p, i) => (
+                    <tr key={i} style={{ borderTop: "1px solid var(--border)" }}>
+                      <td style={{ whiteSpace: "nowrap" }}>{p.date}</td>
+                      <td style={cellule}>{p.evenement}</td>
+                      <td className="tabular">{p.reel}</td>
+                      <td className="tabular">{p.prevision || "—"}</td>
+                      <td className="tabular">{p.precedent || "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+          <p style={{ fontSize: 12, color: "var(--muted)" }}>Sources : FRED et calendrier économique. Ces chiffres ne modifient pas le biais.</p>
+        </>
+      )}
+    </section>
+  );
+}
+
 export default function LayoutOr({ children }) {
   return (
     <>
       <div style={{ padding: "24px 24px 0" }}><Biais /></div>
+      <div style={{ padding: "16px 24px 0" }}><Macro /></div>
       {children}
       <div style={{ padding: "0 24px 24px" }}><PibMondial /></div>
     </>
